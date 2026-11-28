@@ -28,6 +28,7 @@ import {
   pageLayout,
   sectionHeader,
 } from '@/shared/ui';
+import { PartnersSection } from '@/widgets/partners';
 
 const Counter = ({ value }) => formatNumber(useCountUp(value ?? 0, { from: 0, duration: 1100 }));
 
@@ -199,6 +200,12 @@ const Home = () => {
             </li>
           ))}
         </ol>
+      </section>
+
+      {/* The partners of the hackathon */}
+      <section className="space-y-4">
+        <SectionTitle title="Hackathon partners" />
+        <PartnersSection />
       </section>
 
       {/* Rising fast */}

@@ -15,6 +15,7 @@ import { UpgradeModal } from '@/features/upgrade';
 import { api, errorMessage } from '@/shared/api';
 import { BRAND } from '@/shared/config';
 import { Badge, Button, EngineBadge, Modal, menu } from '@/shared/ui';
+import { PartnersFooter } from './PartnersFooter';
 
 /** The links of the bar, for each role. */
 const navigationFor = (role, personas) => {
@@ -263,6 +264,8 @@ const AppLayout = () => {
       <main className="flex-1 w-full navbar-spacing px-4 sm:px-6 lg:px-8 pb-12">
         <Outlet />
       </main>
+
+      <PartnersFooter />
 
       <UpgradeModal open={upgradeOpen} onClose={closeUpgrade} />
 

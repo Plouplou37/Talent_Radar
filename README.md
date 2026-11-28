@@ -10,6 +10,11 @@ nobody is watching.
 This repository is a hackathon proof of concept: the whole path works, from the
 video sent to the contact request accepted, with one part simulated (below).
 
+Hackathon partners: **OpenAI**, and **Mollie** for the payments (Scout Pro).
+Their names appear on the home page and at the foot of every page
+(`frontend/src/shared/config/partners.js`; official logo files go in
+`frontend/public/partners/`).
+
 ## What is real and what is simulated
 
 **Real**: everything around the reading of the footage.

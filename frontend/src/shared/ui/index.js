@@ -8,6 +8,7 @@ export { EngineBadge } from './EngineBadge';
 export { EmptyState, LoadingSpinner, PageLoader, ProgressBar } from './Feedback';
 export { Modal } from './Modal';
 export { PageHeader } from './PageHeader';
+export { PartnerMark } from './PartnerMark';
 export { StatTile } from './StatTile';
 export { Tabs } from './Tabs';
 export {
