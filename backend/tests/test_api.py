@@ -501,3 +501,56 @@ def test_match_pages_open_with_the_package(client: TestClient, pro_plan: None) -
     detail = client.get(f"/api/matches/{match_id}", params={"viewer": "recruiter"})
     assert detail.status_code == 200
     assert detail.json()["players"][0]["player"]["anonymous"] is False
+
+
+def test_checkout_through_mollie(client: TestClient, free_plan: None, monkeypatch) -> None:
+    """With a Mollie key, the payment is created at Mollie and paid on its
+    checkout page; the package is granted once Mollie says "paid"."""
+    import httpx
+    from pydantic import SecretStr
+
+    from app.core.config import settings
+
+    monkeypatch.setattr(settings, "mollie_api_key", SecretStr("test_dummy_key"))
+    calls: list[dict] = []
+    state = {"status": "open"}
+
+    def fake_request(method, url, json=None, headers=None, timeout=None):
+        calls.append({"method": method, "url": url, "json": json, "headers": headers})
+        body = {
+            "id": "tr_TEST123",
+            "status": state["status"],
+            "_links": {
+                "checkout": {"href": "https://www.mollie.com/checkout/test-mode?id=tr_TEST123"}
+            },
+        }
+        return httpx.Response(
+            201 if method == "POST" else 200, json=body, request=httpx.Request(method, url)
+        )
+
+    monkeypatch.setattr(httpx, "request", fake_request)
+
+    created = client.post(
+        "/api/recruiter/checkout",
+        json={"plan": "scout_pro", "return_url": "http://localhost:5273"},
+    ).json()
+    assert created["provider"] == "mollie"
+    assert created["checkout_url"].startswith("https://www.mollie.com/checkout/")
+    sent = calls[0]
+    assert sent["method"] == "POST" and sent["url"] == "https://api.mollie.com/v2/payments"
+    assert sent["headers"]["Authorization"] == "Bearer test_dummy_key"
+    assert sent["json"]["amount"] == {"currency": "EUR", "value": "99.00"}
+    assert sent["json"]["redirectUrl"] == (
+        f"http://localhost:5273/checkout/return?order={created['order']}"
+    )
+
+    # Back from Mollie before the payment is done: nothing granted yet.
+    waiting = client.get(f"/api/recruiter/checkout/{created['order']}").json()
+    assert waiting["status"] == "open" and waiting["plan"] == "free"
+    # The demo "Pay" button does not apply to a Mollie order.
+    assert client.post(f"/api/recruiter/checkout/{created['order']}/pay").status_code == 400
+
+    state["status"] = "paid"
+    paid = client.get(f"/api/recruiter/checkout/{created['order']}").json()
+    assert paid["status"] == "paid" and paid["plan"] == "pro"
+    assert calls[-1]["method"] == "GET" and calls[-1]["url"].endswith("/payments/tr_TEST123")
