@@ -275,6 +275,73 @@ RUGBY = Sport(
 SPORTS: dict[str, Sport] = {s.key: s for s in (FOOTBALL, BASKETBALL, HANDBALL, RUGBY)}
 
 
+# Player profiles: what kind of player a card shows, the same five words in
+# every sport, each read from the attributes that make it in that sport.
+PROFILES: tuple[tuple[str, str, str], ...] = (
+    ("defensive", "Defensive", "Wins the ball back and protects the goal"),
+    ("attacking", "Attacking", "Scores and makes the difference up front"),
+    ("playmaker", "Playmaker", "Runs the game and creates for others"),
+    ("athlete", "Athlete", "Pace, power and an engine that never stops"),
+    ("all_rounder", "All-rounder", "No weak spot: solid everywhere"),
+)
+
+PROFILE_ATTRIBUTES: dict[str, dict[str, tuple[str, ...]]] = {
+    "football": {
+        "defensive": ("defending",),
+        "attacking": ("finishing", "technique"),
+        "playmaker": ("vision", "technique"),
+        "athlete": ("speed", "stamina"),
+    },
+    "basketball": {
+        "defensive": ("defense", "rebounding"),
+        "attacking": ("scoring",),
+        "playmaker": ("playmaking", "decision"),
+        "athlete": ("athleticism",),
+    },
+    "handball": {
+        "defensive": ("defense",),
+        "attacking": ("shooting", "power"),
+        "playmaker": ("playmaking",),
+        "athlete": ("speed", "stamina"),
+    },
+    "rugby": {
+        "defensive": ("tackling", "work_rate"),
+        "attacking": ("carrying", "speed"),
+        "playmaker": ("kicking",),
+        "athlete": ("speed", "power"),
+    },
+}
+
+# How far the attributes of a profile must stand above the player's own
+# average for the card to take that profile; below it, the player is an
+# all-rounder.
+PROFILE_MARGIN = 3.0
+
+
+def profile_scores(sport_key: str, attributes: dict[str, float]) -> dict[str, float]:
+    """Per profile, how far its attributes stand above the player's average."""
+    if not attributes:
+        return {}
+    average = sum(attributes.values()) / len(attributes)
+    scores: dict[str, float] = {}
+    for key, keys in PROFILE_ATTRIBUTES.get(sport_key, {}).items():
+        values = [attributes[k] for k in keys if k in attributes]
+        if values:
+            scores[key] = sum(values) / len(values) - average
+    return scores
+
+
+def profile_of(sport_key: str, attributes: dict[str, float]) -> dict[str, str] | None:
+    """The profile of a card: the one that stands out most, or all-rounder."""
+    scores = profile_scores(sport_key, attributes)
+    if not scores:
+        return None
+    best = max(scores, key=lambda key: scores[key])
+    key = best if scores[best] >= PROFILE_MARGIN else "all_rounder"
+    label = next(label for k, label, _ in PROFILES if k == key)
+    return {"key": key, "label": label}
+
+
 def describe(sport: Sport) -> dict:
     """A sport as the interface reads it."""
     return {
@@ -289,5 +356,14 @@ def describe(sport: Sport) -> dict:
         ],
         "events": [
             {"key": e.key, "label": e.label, "highlight": e.highlight} for e in sport.events
+        ],
+        "profiles": [
+            {
+                "key": key,
+                "label": label,
+                "hint": hint,
+                "attributes": list(PROFILE_ATTRIBUTES.get(sport.key, {}).get(key, ())),
+            }
+            for key, label, hint in PROFILES
         ],
     }

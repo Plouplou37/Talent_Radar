@@ -187,6 +187,7 @@ const Player = () => {
           <span className="flex flex-wrap items-center gap-3">
             {player.full_name}
             {card && <TierBadge tier={card.tier} />}
+            {card?.profile && <Badge variant="brand">{card.profile.label}</Badge>}
             {player.anonymous && (
               <Badge variant="neutral" icon={LockClosedIcon}>
                 Identity hidden

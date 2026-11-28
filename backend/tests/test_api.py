@@ -554,3 +554,41 @@ def test_checkout_through_mollie(client: TestClient, free_plan: None, monkeypatc
     paid = client.get(f"/api/recruiter/checkout/{created['order']}").json()
     assert paid["status"] == "paid" and paid["plan"] == "pro"
     assert calls[-1]["method"] == "GET" and calls[-1]["url"].endswith("/payments/tr_TEST123")
+
+
+def test_filter_by_player_type_and_attribute(client: TestClient) -> None:
+    """A recruiter looking for a defender: by kind of player, and by a minimum
+    on one attribute of the card."""
+    meta = client.get("/api/meta").json()
+    football = next(s for s in meta["sports"] if s["key"] == "football")
+    assert [p["key"] for p in football["profiles"]] == [
+        "defensive", "attacking", "playmaker", "athlete", "all_rounder",
+    ]  # fmt: skip
+
+    everyone = client.get("/api/players", params={"sport": "football", "limit": 300}).json()
+    assert all(p["card"]["profile"]["key"] for p in everyone)
+
+    defenders = client.get(
+        "/api/players", params={"sport": "football", "profile": "defensive", "limit": 300}
+    ).json()
+    assert defenders and all(p["card"]["profile"]["key"] == "defensive" for p in defenders)
+    assert len(defenders) < len(everyone)
+    # A goalkeeper or a centre-back reads defensive more often than a striker.
+    assert {p["position"] for p in defenders} & {"CB", "GK"}
+
+    strong = client.get(
+        "/api/players", params={"sport": "football", "attrs": "defending:75", "limit": 300}
+    ).json()
+    assert strong and all(p["card"]["attributes"]["defending"] >= 75 for p in strong)
+    both = client.get(
+        "/api/players",
+        params={"sport": "football", "attrs": "defending:75,speed:70", "limit": 300},
+    ).json()
+    assert all(p["card"]["attributes"]["speed"] >= 70 for p in both)
+    assert len(both) <= len(strong)
+
+    # A filter typed wrong is no filter.
+    junk = client.get(
+        "/api/players", params={"sport": "football", "attrs": "junk,defending:x", "limit": 300}
+    ).json()
+    assert len(junk) == len(everyone)

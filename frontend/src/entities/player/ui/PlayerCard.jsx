@@ -172,10 +172,19 @@ export const PlayerCard = ({
           </div>
         )}
 
-        <div className={`text-center text-content-muted ${s.micro}`}>
-          {card
-            ? `${card.matches} ${card.matches === 1 ? 'match' : 'matches'} analysed`
-            : 'No match analysed'}
+        <div className={`truncate text-center text-content-muted ${s.micro}`}>
+          {card ? (
+            card.profile ? (
+              <>
+                <span className="font-semibold text-content-secondary">{card.profile.label}</span>
+                {` · ${card.matches} ${card.matches === 1 ? 'match' : 'matches'}`}
+              </>
+            ) : (
+              `${card.matches} ${card.matches === 1 ? 'match' : 'matches'} analysed`
+            )
+          ) : (
+            'No match analysed'
+          )}
         </div>
       </div>
 

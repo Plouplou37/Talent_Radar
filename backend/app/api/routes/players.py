@@ -24,6 +24,8 @@ def list_players(
     min_overall: str | None = None,
     max_age: str | None = None,
     sort: str = "overall",
+    profile: str | None = None,
+    attrs: str | None = None,
     limit: str | None = None,
     access: Access = Depends(get_access),
     db: Session = Depends(get_db),
@@ -39,6 +41,10 @@ def list_players(
         min_overall=optional_int(min_overall, low=0, high=100),
         max_age=optional_int(max_age, low=5, high=80),
         sort=sort,
+        # A kind of player (`defensive`...), and minimums on the attributes
+        # of the card: `attrs=defending:70,speed:65`.
+        profile=profile or None,
+        attribute_minimums=players.parse_attribute_minimums(attrs),
         # A squad is read whole by its club and its players; recruiters never
         # see a profile its player does not show.
         include_hidden=club is not None and not access.is_recruiter,

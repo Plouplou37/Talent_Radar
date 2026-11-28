@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 from sqlmodel import col, select
 
 from app.core.exceptions import NotFoundError
-from app.core.sports import SPORTS
+from app.core.sports import SPORTS, profile_of
 from app.models import (
     CardSnapshot,
     Club,
@@ -95,6 +95,25 @@ def card_view(card: PlayerCard | None) -> dict[str, Any] | None:
     }
 
 
+def _with_profile(card: dict[str, Any] | None, sport_key: str) -> dict[str, Any] | None:
+    """The card, with the kind of player it shows (core/sports.py)."""
+    if card is not None:
+        card["profile"] = profile_of(sport_key, card["attributes"])
+    return card
+
+
+def parse_attribute_minimums(value: str | None) -> dict[str, int]:
+    """`defending:70,speed:65` -> {"defending": 70, "speed": 65}. A part that
+    is not `name:number` is left out: a filter typed wrong is no filter."""
+    minimums: dict[str, int] = {}
+    for part in (value or "").split(","):
+        name, _, number = part.partition(":")
+        name = name.strip()
+        if name and number.strip().isdigit():
+            minimums[name] = max(0, min(99, int(number)))
+    return minimums
+
+
 def player_view(
     player: Player, club: Club, card: PlayerCard | None, anonymous: bool = False
 ) -> dict[str, Any]:
@@ -119,7 +138,7 @@ def player_view(
         "nationality": player.nationality,
         "visible": player.visible,
         "club": anonymous_club_view(club) if anonymous else club_view(club),
-        "card": card_view(card),
+        "card": _with_profile(card_view(card), player.sport),
     }
 
 
@@ -143,6 +162,8 @@ def list_players(
     min_overall: int | None = None,
     max_age: int | None = None,
     sort: str = "overall",
+    profile: str | None = None,
+    attribute_minimums: dict[str, int] | None = None,
     include_hidden: bool = False,
     anonymous: bool = False,
     limit: int = 120,
@@ -187,8 +208,18 @@ def list_players(
                 )
             )
     order = SORTS.get(sort, SORTS["overall"])
-    rows = db.execute(query.order_by(*order, col(Player.id)).limit(limit)).all()
-    return [player_view(player, club, card, anonymous) for player, club, card in rows]
+    query = query.order_by(*order, col(Player.id))
+    # The profile and the attribute minimums read the attributes of the card
+    # (JSON): filtered here, the limit applied after.
+    by_card = bool(profile) or bool(attribute_minimums)
+    rows = db.execute(query if by_card else query.limit(limit)).all()
+    views = [player_view(player, club, card, anonymous) for player, club, card in rows]
+    if profile:
+        views = [v for v in views if (v["card"]["profile"] or {}).get("key") == profile]
+    for name, minimum in (attribute_minimums or {}).items():
+        # Shown rounded: a card that reads 70 meets a minimum of 70.
+        views = [v for v in views if v["card"]["attributes"].get(name, -1) >= minimum]
+    return views[:limit]
 
 
 def get_player(db: Session, player_id: int) -> tuple[Player, Club, PlayerCard | None]:

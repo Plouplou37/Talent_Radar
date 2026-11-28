@@ -36,7 +36,36 @@ const OVERALL_MIN = 50;
 const OVERALL_MAX = 90;
 
 // The filters, as the address keeps them.
-const FILTERS = ['sport', 'position', 'region', 'max_age', 'min_overall', 'sort', 'q'];
+const FILTERS = [
+  'sport',
+  'position',
+  'profile',
+  'attrs',
+  'region',
+  'max_age',
+  'min_overall',
+  'sort',
+  'q',
+];
+
+// The attribute sliders: at their lowest, no minimum.
+const ATTRIBUTE_MIN = 40;
+const ATTRIBUTE_MAX = 90;
+
+/** `defending:70,speed:65` <-> {defending: 70, speed: 65}. */
+const readMinimums = value =>
+  Object.fromEntries(
+    (value || '')
+      .split(',')
+      .map(part => part.split(':'))
+      .filter(([name, number]) => name && Number(number) > 0)
+      .map(([name, number]) => [name, Number(number)])
+  );
+const writeMinimums = minimums =>
+  Object.entries(minimums)
+    .filter(([, number]) => number > ATTRIBUTE_MIN)
+    .map(([name, number]) => `${name}:${number}`)
+    .join(',');
 
 const Discover = () => {
   const { meta, sportOf } = useMeta();
@@ -58,8 +87,11 @@ const Discover = () => {
       if (value === '' || value === null || value === undefined) next.delete(key);
       else next.set(key, String(value));
     });
-    // A position belongs to a sport.
-    if ('sport' in changes) next.delete('position');
+    // A position and the attributes belong to a sport.
+    if ('sport' in changes) {
+      next.delete('position');
+      next.delete('attrs');
+    }
     setParams(next, { replace: true });
   };
 
@@ -67,8 +99,22 @@ const Discover = () => {
   // request) follow once they rest.
   const [search, setSearch] = useState(filters.q);
   const [minimum, setMinimum] = useState(Number(filters.min_overall) || OVERALL_MIN);
+  const [minimums, setMinimums] = useState(() => readMinimums(filters.attrs));
   const restedSearch = useDebounce(search, 300);
   const restedMinimum = useDebounce(minimum, 250);
+  const restedMinimums = useDebounce(minimums, 250);
+
+  // Another sport has other attributes: its sliders start empty.
+  useEffect(() => {
+    setMinimums(readMinimums(filters.attrs));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filters.sport]);
+
+  useEffect(() => {
+    const wanted = writeMinimums(restedMinimums);
+    if (wanted !== filters.attrs) update({ attrs: wanted });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [restedMinimums]);
 
   useEffect(() => {
     if (restedSearch.trim() !== filters.q) update({ q: restedSearch.trim() });
@@ -85,9 +131,11 @@ const Discover = () => {
   const { data, error, loading } = useAsync(
     () => {
       const request = { viewer: viewerParam, sort };
-      ['sport', 'position', 'region', 'max_age', 'min_overall', 'q'].forEach(key => {
-        if (filters[key]) request[key] = filters[key];
-      });
+      ['sport', 'position', 'profile', 'attrs', 'region', 'max_age', 'min_overall', 'q'].forEach(
+        key => {
+          if (filters[key]) request[key] = filters[key];
+        }
+      );
       return playersApi.list(request);
     },
     [query, viewerParam, isPro],
@@ -100,8 +148,15 @@ const Discover = () => {
   const clear = () => {
     setSearch('');
     setMinimum(OVERALL_MIN);
+    setMinimums({});
     setParams(sort === 'overall' ? {} : { sort }, { replace: true });
   };
+
+  // The five kinds of player are the same words in every sport; what each
+  // reads depends on the sport.
+  const profiles = (sport || meta.sports?.[0])?.profiles || [];
+  const profile = profiles.find(option => option.key === filters.profile);
+  const labelOf = key => sport?.attributes.find(attribute => attribute.key === key)?.label || key;
 
   const sportTabs = [
     { key: 'all', label: 'All sports' },
@@ -222,6 +277,83 @@ const Discover = () => {
           </div>
         </div>
 
+        <div className="mt-4 border-t border-border pt-4">
+          <p className={field.label}>Player type</p>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Player type">
+            {[{ key: '', label: 'Any type' }, ...profiles].map(option => {
+              const active = (filters.profile || '') === option.key;
+              return (
+                <button
+                  key={option.key || 'any'}
+                  type="button"
+                  title={option.hint}
+                  aria-pressed={active}
+                  onClick={() => update({ profile: option.key })}
+                  className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors ${
+                    active
+                      ? 'border-primary bg-primary text-content-inverse'
+                      : 'border-border-hover text-content-secondary hover:border-content-muted hover:text-content'
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
+          {profile && (
+            <p className="mt-2 text-xs text-content-muted">
+              {profile.hint}.
+              {sport && profile.attributes.length > 0 && (
+                <> Read from: {profile.attributes.map(labelOf).join(' and ')}.</>
+              )}
+              {profile.key === 'all_rounder' && <> No attribute stands out above the others.</>}
+            </p>
+          )}
+        </div>
+
+        <div className="mt-4 border-t border-border pt-4">
+          <p className={field.label}>Minimum per attribute</p>
+          {sport ? (
+            <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+              {sport.attributes.map(attribute => {
+                const value = minimums[attribute.key] || ATTRIBUTE_MIN;
+                return (
+                  <div key={attribute.key} className="flex items-center gap-3">
+                    <label
+                      htmlFor={`discover-attr-${attribute.key}`}
+                      className="w-28 shrink-0 text-sm text-content-secondary"
+                    >
+                      {attribute.label}
+                    </label>
+                    <input
+                      id={`discover-attr-${attribute.key}`}
+                      type="range"
+                      min={ATTRIBUTE_MIN}
+                      max={ATTRIBUTE_MAX}
+                      step={1}
+                      value={value}
+                      onChange={event =>
+                        setMinimums(current => ({
+                          ...current,
+                          [attribute.key]: Number(event.target.value),
+                        }))
+                      }
+                      className="min-w-0 flex-1"
+                    />
+                    <span className="w-9 text-right text-sm font-bold tabular-nums text-content">
+                      {value > ATTRIBUTE_MIN ? value : 'Any'}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="text-sm text-content-muted">
+              Pick a sport above: each sport has its own six attributes.
+            </p>
+          )}
+        </div>
+
         <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-4">
           <label htmlFor="discover-overall" className="text-sm font-medium text-content">
             Minimum overall
@@ -269,7 +401,7 @@ const Discover = () => {
           <EmptyState
             icon={UserGroupIcon}
             title="No player matches these filters"
-            text="Widen the age or the minimum overall, or look at another sport."
+            text="Lower a minimum, pick another player type, or look at another sport."
             action={
               filtered && (
                 <Button variant="secondary" onClick={clear}>
