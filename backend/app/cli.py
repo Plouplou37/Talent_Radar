@@ -11,12 +11,12 @@ import typer
 from app.core.database import SessionLocal, init_db
 from app.demo import seed as demo
 
-cli = typer.Typer(add_completion=False, help="Sunstar backend commands.")
+cli = typer.Typer(add_completion=False, help="Talent Radar backend commands.")
 
 
 @cli.callback()
 def main() -> None:
-    """Sunstar backend commands."""
+    """Talent Radar backend commands."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
 

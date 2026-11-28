@@ -10,7 +10,7 @@ import tempfile
 from collections.abc import Iterator
 from pathlib import Path
 
-_TMP = Path(tempfile.mkdtemp(prefix="sunstar-tests-"))
+_TMP = Path(tempfile.mkdtemp(prefix="talent-radar-tests-"))
 os.environ["DATABASE_URL"] = f"sqlite:///{(_TMP / 'test.db').as_posix()}"
 os.environ["UPLOAD_DIR"] = (_TMP / "uploads").as_posix()
 os.environ["ANALYSIS_STAGE_SECONDS"] = "0"

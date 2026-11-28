@@ -48,12 +48,7 @@ const Logo = ({ onClick }) => (
     onClick={onClick}
     className="flex shrink-0 items-center gap-2 text-base font-extrabold tracking-tight text-content"
   >
-    <svg viewBox="0 0 24 24" className="h-5 w-5 text-theme-primary" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M12 1.8l2.6 7 7.6 1-5.8 4.9 1.9 7.5L12 18l-6.3 4.2 1.9-7.5-5.8-4.9 7.6-1z"
-      />
-    </svg>
+    <img src={BRAND.mark} alt="" className="h-6 w-auto" />
     {BRAND.name}
   </Link>
 );

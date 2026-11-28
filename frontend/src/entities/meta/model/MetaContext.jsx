@@ -41,7 +41,7 @@ export const MetaProvider = ({ children }) => {
   if (!meta) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center">
-        <p className="text-lg font-bold tracking-tight text-content">{BRAND.name}</p>
+        <img src={BRAND.logo} alt={BRAND.name} className="h-24 w-auto" />
         {error ? (
           <>
             <p className="max-w-sm text-sm text-content-secondary">

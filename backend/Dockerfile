@@ -1,4 +1,4 @@
-# Sunstar backend: the FastAPI application, run by uvicorn.
+# Talent Radar backend: the FastAPI application, run by uvicorn.
 # Built by docker-compose.yml (service `backend`).
 
 FROM python:3.12.16-slim-trixie
@@ -27,10 +27,10 @@ COPY . .
 # Not root. The one place the application writes to is the footage folder
 # (UPLOAD_DIR, a volume in docker-compose.yml): created here, owned by the
 # user, so that a new volume takes that owner.
-RUN useradd --system --uid 10001 --no-create-home sunstar \
+RUN useradd --system --uid 10001 --no-create-home talentradar \
     && mkdir -p /data/uploads \
-    && chown -R sunstar /data
-USER sunstar
+    && chown -R talentradar /data
+USER talentradar
 
 EXPOSE 8000
 

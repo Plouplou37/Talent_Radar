@@ -12,7 +12,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    app_name: str = "Sunstar"
+    app_name: str = "Talent Radar"
     debug: bool = False
     # Interactive API docs (/docs). On by default: this is a demo.
     docs_enabled: bool = True
@@ -22,9 +22,9 @@ class Settings(BaseSettings):
     database_url: str = ""
     postgres_host: str = ""
     postgres_port: int = 5432
-    postgres_user: str = "sunstar"
-    postgres_password: SecretStr = SecretStr("sunstar")
-    postgres_db: str = "sunstar"
+    postgres_user: str = "talent_radar"
+    postgres_password: SecretStr = SecretStr("talent_radar")
+    postgres_db: str = "talent_radar"
 
     # The demo data set is loaded at startup when the database is empty.
     seed_on_start: bool = True
@@ -55,7 +55,7 @@ class Settings(BaseSettings):
                 f"postgresql+psycopg://{self.postgres_user}:{password}"
                 f"@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
             )
-        return "sqlite:///./sunstar.db"
+        return "sqlite:///./talent_radar.db"
 
     @property
     def upload_path(self) -> Path:

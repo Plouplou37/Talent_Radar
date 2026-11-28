@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useMemo, useState } from 'react
 import { useMeta } from '@/entities/meta';
 import { setApiViewer } from '@/shared/api';
 
-const STORAGE_KEY = 'SUNSTAR_ROLE';
+const STORAGE_KEY = 'TALENT_RADAR_ROLE';
 
 export const ROLES = [
   { key: 'recruiter', label: 'Recruiter' },

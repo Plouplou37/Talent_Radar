@@ -27,7 +27,7 @@ def test_health_and_meta(client: TestClient) -> None:
     assert client.get("/health").json() == {"status": "healthy"}
 
     meta = client.get("/api/meta").json()
-    assert meta["app_name"] == "Sunstar"
+    assert meta["app_name"] == "Talent Radar"
     assert meta["engine"] == {"name": "simulated-v0", "simulated": True}
     assert [sport["key"] for sport in meta["sports"]] == [
         "football",

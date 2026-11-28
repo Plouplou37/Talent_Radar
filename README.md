@@ -1,4 +1,6 @@
-# Sunstar
+<p align="center"><img src="frontend/public/brand/logo-green.png" alt="Talent Radar" width="220"></p>
+
+# Talent Radar
 
 Amateur clubs and players send the footage of their matches. An analysis turns
 each match into events and statistics, and each player gets a card that moves
@@ -60,7 +62,7 @@ make dev-backend    # the API on http://localhost:8100, reloaded on change
 make dev-frontend   # the interface on http://localhost:5273
 ```
 
-By hand the backend writes to a SQLite file (`backend/sunstar.db`), created and
+By hand the backend writes to a SQLite file (`backend/talent_radar.db`), created and
 filled at the first start. `make seed` empties it and loads the demo data
 again. `make test` runs the backend tests. `make` alone lists every command.
 

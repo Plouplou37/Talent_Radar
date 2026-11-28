@@ -1,4 +1,4 @@
-# Sunstar: the everyday commands. `make` alone lists them.
+# Talent Radar: the everyday commands. `make` alone lists them.
 #
 # The recipes are plain commands that run the same under sh (Linux, macOS,
 # Git Bash) and cmd (make on Windows without sh). On Windows, install make
@@ -14,7 +14,7 @@ empty :=
 indent := $(empty)  $(empty)
 
 help:
-	$(info Sunstar - make targets)
+	$(info Talent Radar - make targets)
 	$(info )
 	$(info With Docker (the whole application, on http://localhost:8090):)
 	$(info $(indent)make up              build the images if needed, then start everything)
@@ -64,7 +64,7 @@ dev-frontend:
 test:
 	cd backend && uv run pytest
 
-# The database of a run by hand (backend/sunstar.db, or the one of backend/.env).
+# The database of a run by hand (backend/talent_radar.db, or the one of backend/.env).
 # With Docker, the demo is reset from the menu of the application.
 seed:
 	cd backend && uv run python -m app.cli seed --reset

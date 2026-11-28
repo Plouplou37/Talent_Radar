@@ -756,7 +756,7 @@ wheels = [
 ]
 
 [[package]]
-name = "sunstar"
+name = "talent-radar"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

@@ -1,0 +1,6 @@
+# Line endings: LF in the repository and in every checkout, Windows included
+# (Dockerfiles, nginx templates and the Makefile are read inside Linux containers).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary

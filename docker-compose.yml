@@ -1,4 +1,4 @@
-# Sunstar: `docker compose up -d --build`, then http://localhost:8090 (README, "Run").
+# Talent Radar: `docker compose up -d --build`, then http://localhost:8090 (README, "Run").
 #
 #   browser ──► proxy ──/api──► backend ──► db
 #                 └──── / ────► frontend
@@ -8,15 +8,15 @@
 # machine. Every setting has a default here, so no .env file is needed; a .env
 # at the root (copied from .env.template) overrides them.
 
-name: sunstar
+name: talent-radar
 
 services:
   db:
     image: postgres:17.12-trixie
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-sunstar}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sunstar}
-      POSTGRES_DB: ${POSTGRES_DB:-sunstar}
+      POSTGRES_USER: ${POSTGRES_USER:-talent_radar}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-talent_radar}
+      POSTGRES_DB: ${POSTGRES_DB:-talent_radar}
     volumes:
       - db-data:/var/lib/postgresql/data
     healthcheck:
@@ -33,9 +33,9 @@ services:
       DATABASE_URL: ""
       POSTGRES_HOST: db
       POSTGRES_PORT: "5432"
-      POSTGRES_USER: ${POSTGRES_USER:-sunstar}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sunstar}
-      POSTGRES_DB: ${POSTGRES_DB:-sunstar}
+      POSTGRES_USER: ${POSTGRES_USER:-talent_radar}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-talent_radar}
+      POSTGRES_DB: ${POSTGRES_DB:-talent_radar}
       # The demo data set, loaded when the database is empty.
       SEED_ON_START: ${SEED_ON_START:-true}
       # Match footage, kept in the `uploads` volume.

@@ -138,7 +138,7 @@ const CheckoutDemoPage = () => {
   return (
     <div className="flex min-h-screen items-start justify-center bg-surface-bg px-4 py-10 sm:items-center">
       <div className="w-full max-w-md space-y-4 animate-fade-in">
-        <p className="text-center text-lg font-bold tracking-tight text-content">{BRAND.name}</p>
+        <img src={BRAND.logo} alt={BRAND.name} className="mx-auto h-20 w-auto" />
         <div
           role="note"
           className="rounded-lg border border-theme-warning-border bg-theme-warning-bg px-4 py-3 text-sm text-theme-warning"

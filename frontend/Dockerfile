@@ -1,4 +1,4 @@
-# Sunstar frontend: built by Node, then served as static files by nginx.
+# Talent Radar frontend: built by Node, then served as static files by nginx.
 # Built by docker-compose.yml (service `frontend`).
 # The routing (/api to the backend) is the proxy's, not this image's.
 

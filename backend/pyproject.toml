@@ -1,7 +1,7 @@
 [project]
-name = "sunstar"
+name = "talent-radar"
 version = "0.1.0"
-description = "Sunstar: player cards for amateur sport, built from match footage (hackathon proof of concept)"
+description = "Talent Radar: player cards for amateur sport, built from match footage (hackathon proof of concept)"
 requires-python = ">=3.12"
 
 dependencies = [

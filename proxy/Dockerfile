@@ -1,4 +1,4 @@
-# Sunstar entry point: nginx in front of the frontend and the backend.
+# Talent Radar entry point: nginx in front of the frontend and the backend.
 # Built by docker-compose.yml (service `proxy`).
 
 FROM nginx:1.30.7-alpine
