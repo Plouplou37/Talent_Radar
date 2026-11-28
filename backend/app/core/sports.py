@@ -275,6 +275,57 @@ RUGBY = Sport(
 SPORTS: dict[str, Sport] = {s.key: s for s in (FOOTBALL, BASKETBALL, HANDBALL, RUGBY)}
 
 
+@dataclass(frozen=True)
+class Variant:
+    """Where exactly a player plays within a position: its side (left-back,
+    right-back) or its speciality (loosehead or tighthead prop)."""
+
+    key: str
+    label: str
+    abbr: str
+
+
+# Positions that are played on a side or as a speciality. A position not
+# listed is played one way only (a goalkeeper, a point guard).
+VARIANTS: dict[str, dict[str, tuple[Variant, ...]]] = {
+    "football": {
+        "CB": (
+            Variant("left", "Left centre-back", "LCB"),
+            Variant("right", "Right centre-back", "RCB"),
+        ),
+        "FB": (Variant("left", "Left-back", "LB"), Variant("right", "Right-back", "RB")),
+        "W": (Variant("left", "Left winger", "LW"), Variant("right", "Right winger", "RW")),
+    },
+    "handball": {
+        "W": (Variant("left", "Left wing", "LW"), Variant("right", "Right wing", "RW")),
+        "B": (Variant("left", "Left back", "LB"), Variant("right", "Right back", "RB")),
+    },
+    "rugby": {
+        "PR": (
+            Variant("loosehead", "Loosehead prop", "LHP"),
+            Variant("tighthead", "Tighthead prop", "THP"),
+        ),
+        "FL": (
+            Variant("blindside", "Blindside flanker", "BSF"),
+            Variant("openside", "Openside flanker", "OSF"),
+        ),
+        "CE": (
+            Variant("inside", "Inside centre", "IC"),
+            Variant("outside", "Outside centre", "OC"),
+        ),
+        "WG": (Variant("left", "Left wing", "LW"), Variant("right", "Right wing", "RW")),
+    },
+}
+
+
+def variants_of(sport_key: str, position_key: str) -> tuple[Variant, ...]:
+    return VARIANTS.get(sport_key, {}).get(position_key, ())
+
+
+def variant_of(sport_key: str, position_key: str, variant_key: str | None) -> Variant | None:
+    return next((v for v in variants_of(sport_key, position_key) if v.key == variant_key), None)
+
+
 # Player profiles: what kind of player a card shows, the same five words in
 # every sport, each read from the attributes that make it in that sport.
 PROFILES: tuple[tuple[str, str, str], ...] = (
@@ -349,7 +400,18 @@ def describe(sport: Sport) -> dict:
         "name": sport.name,
         "minutes": sport.minutes,
         "attributes": [{"key": a.key, "label": a.label, "abbr": a.abbr} for a in sport.attributes],
-        "positions": [{"key": p.key, "label": p.label, "line": p.line} for p in sport.positions],
+        "positions": [
+            {
+                "key": p.key,
+                "label": p.label,
+                "line": p.line,
+                "variants": [
+                    {"key": v.key, "label": v.label, "abbr": v.abbr}
+                    for v in variants_of(sport.key, p.key)
+                ],
+            }
+            for p in sport.positions
+        ],
         "stats": [
             {"key": s.key, "label": s.label, "unit": s.unit, "agg": s.agg, "headline": s.headline}
             for s in sport.stats

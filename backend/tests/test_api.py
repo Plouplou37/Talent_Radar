@@ -592,3 +592,25 @@ def test_filter_by_player_type_and_attribute(client: TestClient) -> None:
         "/api/players", params={"sport": "football", "attrs": "junk,defending:x", "limit": 300}
     ).json()
     assert len(junk) == len(everyone)
+
+
+def test_positions_have_sides_where_the_sport_has_them(client: TestClient) -> None:
+    """A left-back is a full-back on the left; a basketball position is played
+    one way only."""
+    sports = {s["key"]: s for s in client.get("/api/meta").json()["sports"]}
+    full_back = next(p for p in sports["football"]["positions"] if p["key"] == "FB")
+    assert [v["abbr"] for v in full_back["variants"]] == ["LB", "RB"]
+    prop = next(p for p in sports["rugby"]["positions"] if p["key"] == "PR")
+    assert [v["key"] for v in prop["variants"]] == ["loosehead", "tighthead"]
+    assert all(not p["variants"] for p in sports["basketball"]["positions"])
+
+    full_backs = client.get(
+        "/api/players", params={"sport": "football", "position": "FB", "limit": 300}
+    ).json()
+    left = client.get(
+        "/api/players", params={"sport": "football", "position": "FB:left", "limit": 300}
+    ).json()
+    assert left and len(left) < len(full_backs)
+    assert all(p["position_abbr"] == "LB" and p["position_label"] == "Left-back" for p in left)
+    guards = client.get("/api/players", params={"sport": "basketball", "position": "PG"}).json()
+    assert all(p["position_abbr"] == "PG" and p["position_variant"] is None for p in guards)

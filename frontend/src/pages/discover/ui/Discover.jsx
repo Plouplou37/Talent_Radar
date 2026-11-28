@@ -210,11 +210,26 @@ const Discover = () => {
               className={field.input}
             >
               <option value="">{sport ? 'Any position' : 'Pick a sport first'}</option>
-              {(sport?.positions || []).map(position => (
-                <option key={position.key} value={position.key}>
-                  {position.label}
-                </option>
-              ))}
+              {/* A position played on a side (a full-back) offers each side,
+                  and both: "FB" any full-back, "FB:left" the left-backs. */}
+              {(sport?.positions || []).map(position =>
+                position.variants?.length ? (
+                  <optgroup key={position.key} label={position.label}>
+                    <option value={position.key}>
+                      {position.label}: {position.variants.map(v => v.label).join(' or ')}
+                    </option>
+                    {position.variants.map(variant => (
+                      <option key={variant.key} value={`${position.key}:${variant.key}`}>
+                        {variant.label} only
+                      </option>
+                    ))}
+                  </optgroup>
+                ) : (
+                  <option key={position.key} value={position.key}>
+                    {position.label}
+                  </option>
+                )
+              )}
             </select>
           </div>
 

@@ -15,6 +15,9 @@ class Player(SQLModel, table=True):
     last_name: str = Field(max_length=60)
     birth_date: date
     position: str = Field(max_length=4)
+    # Its side or speciality within the position (core/sports.py, VARIANTS):
+    # "left" for a left-back. None for a position played one way only.
+    position_variant: str | None = Field(default=None, max_length=20)
     jersey_number: int
     height_cm: int
     # Strong foot or hand.

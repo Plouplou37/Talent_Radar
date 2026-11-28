@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 from sqlmodel import col, select
 
 from app.core.exceptions import NotFoundError
-from app.core.sports import SPORTS, profile_of
+from app.core.sports import SPORTS, profile_of, variant_of
 from app.models import (
     CardSnapshot,
     Club,
@@ -118,6 +118,7 @@ def player_view(
     player: Player, club: Club, card: PlayerCard | None, anonymous: bool = False
 ) -> dict[str, Any]:
     sport = SPORTS[player.sport]
+    variant = variant_of(player.sport, player.position, player.position_variant)
     code = player_code(player)
     return {
         "id": player.id,
@@ -131,7 +132,9 @@ def player_view(
         "sport": player.sport,
         "sport_name": sport.name,
         "position": player.position,
-        "position_label": sport.position(player.position).label,
+        "position_label": variant.label if variant else sport.position(player.position).label,
+        "position_variant": player.position_variant,
+        "position_abbr": variant.abbr if variant else player.position,
         "jersey_number": None if anonymous else player.jersey_number,
         "height_cm": player.height_cm,
         "side": player.side,
@@ -183,7 +186,11 @@ def list_players(
     if sport:
         query = query.where(col(Player.sport) == sport)
     if position:
-        query = query.where(col(Player.position) == position)
+        # "FB" is any full-back, "FB:left" the left-backs only.
+        position_key, _, variant_key = position.partition(":")
+        query = query.where(col(Player.position) == position_key)
+        if variant_key:
+            query = query.where(col(Player.position_variant) == variant_key)
     if club_id:
         query = query.where(col(Player.club_id) == club_id)
     if region:

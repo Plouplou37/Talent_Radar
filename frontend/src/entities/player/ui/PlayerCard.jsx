@@ -106,7 +106,7 @@ export const PlayerCard = ({
               className={`mt-1.5 font-bold tracking-wide text-content ${s.position}`}
               title={player.position_label}
             >
-              {player.position}
+              {player.position_abbr || player.position}
             </div>
           </div>
 

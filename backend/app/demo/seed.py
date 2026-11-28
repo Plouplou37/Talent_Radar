@@ -21,7 +21,7 @@ from sqlalchemy.orm import Session
 from sqlmodel import col, select
 
 from app.core.database import SessionLocal, drop_db, init_db
-from app.core.sports import SPORTS
+from app.core.sports import SPORTS, variants_of
 from app.engine import pipeline
 from app.engine.simulated import new_talent
 from app.models import (
@@ -244,7 +244,13 @@ def _squads(db: Session, rng: random.Random, today: date) -> tuple[list[Club], d
         db.add(club)
         db.flush()
         clubs.append(club)
+        # The n-th player of a position takes its n-th side: the first
+        # full-back is the left-back, the second the right-back.
+        seen: dict[str, int] = {}
         for slot, position in enumerate(sport.lineup):
+            variants = variants_of(sport.key, position)
+            variant = variants[seen.get(position, 0) % len(variants)] if variants else None
+            seen[position] = seen.get(position, 0) + 1
             story = stories.get((club_index, slot))
             age = story.age if story else rng.randint(*seed_club.ages)
             first_name, last_name = (
@@ -260,8 +266,12 @@ def _squads(db: Session, rng: random.Random, today: date) -> tuple[list[Club], d
                 jersey_number=JERSEYS[sport.key][slot],
                 height_cm=_height(rng, sport.key, seed_club.gender, position, age),
                 side=_side(rng),
+                position_variant=variant.key if variant else None,
                 visible=(club_index, slot) not in HIDDEN,
             )
+            # A full-back plays on the side of his strong foot.
+            if variant is not None and sport.key == "football" and position == "FB":
+                player.side = variant.label.split("-")[0]
             db.add(player)
             db.flush()
             if story:

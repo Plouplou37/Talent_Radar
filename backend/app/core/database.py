@@ -5,15 +5,18 @@ of concept whose data is a demo set, loaded again at will. A product would hand
 the schema to migrations.
 """
 
+import logging
 from collections.abc import Iterator
 from typing import Any
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, inspect
 from sqlalchemy.engine import URL, make_url
 from sqlalchemy.orm import Session, sessionmaker
 from sqlmodel import SQLModel
 
 from app.core.config import settings
+
+logger = logging.getLogger(__name__)
 
 
 def _engine_options(url: URL) -> dict[str, Any]:
@@ -30,8 +33,22 @@ SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False
 
 
 def init_db() -> None:
+    """The tables. A database made by an earlier version (a column missing) is
+    dropped and made again: it only ever holds the demo data, which the
+    application loads again when it finds the database empty."""
     import app.models  # noqa: F401  (declares the tables)
 
+    existing = inspect(engine)
+    for table in SQLModel.metadata.sorted_tables:
+        if not existing.has_table(table.name):
+            continue
+        columns = {column["name"] for column in existing.get_columns(table.name)}
+        if not {column.name for column in table.columns} <= columns:
+            logger.warning(
+                "The schema has changed (%s): the demo database is made again", table.name
+            )
+            SQLModel.metadata.drop_all(engine)
+            break
     SQLModel.metadata.create_all(engine)
 
 
