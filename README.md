@@ -2,6 +2,16 @@
 
 # Talent Radar
 
+## Launch video
+
+[![Watch the Talent Radar launch video (60 s)](launch-video/poster.jpg)](https://github.com/Plouplou37/Talent_Radar/releases/tag/launch-v1)
+
+**[Watch the launch video (60 s)](https://github.com/Plouplou37/Talent_Radar/releases/tag/launch-v1)**: download
+[16:9](https://github.com/Plouplou37/Talent_Radar/releases/download/launch-v1/talent-radar-launch-motion-16x9.mp4)
+or [9:16](https://github.com/Plouplou37/Talent_Radar/releases/download/launch-v1/talent-radar-launch-motion-9x16.mp4).
+Music: "Raving Energy" by Kevin MacLeod (incompetech.com), CC BY 4.0.
+
+
 Amateur clubs and players send the footage of their matches. An analysis turns
 each match into events and statistics, and each player gets a card that moves
 with every match played. Recruiters browse those cards to find the talent
