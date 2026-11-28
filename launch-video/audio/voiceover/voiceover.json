@@ -1,0 +1,61 @@
+{
+  "voice": "marin (gpt-audio-1.5)",
+  "lines": [
+    {
+      "id": "01-cold-open",
+      "file": "01-cold-open.mp3",
+      "start": 0.2,
+      "text": "Every Sunday, millions play. Nobody is watching.",
+      "duration": 3.89
+    },
+    {
+      "id": "02-logo",
+      "file": "02-logo.mp3",
+      "start": 4.9,
+      "text": "Talent Radar. Every match builds your card.",
+      "duration": 3.19
+    },
+    {
+      "id": "03-upload",
+      "file": "03-upload.mp3",
+      "start": 13.4,
+      "text": "Upload a match. Our engine finds every player, every action, and adjusts to the level of the league.",
+      "duration": 6.84
+    },
+    {
+      "id": "04-card",
+      "file": "04-card.mp3",
+      "start": 25.0,
+      "text": "And every player gets a card that moves with every game.",
+      "duration": 3.53
+    },
+    {
+      "id": "05-growth",
+      "file": "05-growth.mp3",
+      "start": 31.6,
+      "text": "Where they play. How they grow.",
+      "duration": 2.26
+    },
+    {
+      "id": "06-scout",
+      "file": "06-scout.mp3",
+      "start": 38.0,
+      "text": "Recruiters just describe who they need. Our AI scout finds them.",
+      "duration": 4.61
+    },
+    {
+      "id": "07-trust",
+      "file": "07-trust.mp3",
+      "start": 46.6,
+      "text": "Anonymous until they pay. And the player always decides.",
+      "duration": 4.49
+    },
+    {
+      "id": "08-end",
+      "file": "08-end.mp3",
+      "start": 55.0,
+      "text": "Talent Radar. Get seen.",
+      "duration": 2.52
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Music
+"Raving Energy" by Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+Source: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Raving%20Energy.mp3
+Used from 0:10 to 1:11 of the original, with a fade-in.
+
+Voice-over
+Generated with OpenAI gpt-audio-1.5, voice "marin".

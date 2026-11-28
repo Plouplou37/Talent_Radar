@@ -1,0 +1,2183 @@
+{
+ "files": {
+  "shot1-home": {
+   "file": "clips/shot1-home.mp4",
+   "duration": 13.8,
+   "marks": [
+    {
+     "label": "hero still",
+     "t": 0.0021219253540039062,
+     "boxes": {
+      "headline": {
+       "x": 361,
+       "y": 161,
+       "w": 672,
+       "h": 126
+      },
+      "featuredCard": {
+       "x": 1244,
+       "y": 130,
+       "w": 298,
+       "h": 357
+      },
+      "radar": {
+       "x": 915,
+       "y": -39,
+       "w": 900,
+       "h": 700
+      },
+      "statTiles": {
+       "x": 320,
+       "y": 590,
+       "w": 1280,
+       "h": 105
+      },
+      "discoverButton": {
+       "x": 361,
+       "y": 423,
+       "w": 181,
+       "h": 44
+      }
+     }
+    },
+    {
+     "label": "scroll start",
+     "t": 7.004122018814087
+    },
+    {
+     "label": "scroll end: stat tiles, how it works, rising fast",
+     "t": 10.24412202835083,
+     "boxes": {
+      "statTiles": {
+       "x": 320,
+       "y": 120,
+       "w": 1280,
+       "h": 105
+      },
+      "howItWorks": {
+       "x": 320,
+       "y": 281,
+       "w": 1280,
+       "h": 164
+      },
+      "risingFast": {
+       "x": 321,
+       "y": 501,
+       "w": 166,
+       "h": 218
+      }
+     }
+    },
+    {
+     "label": "end",
+     "t": 13.246121883392334
+    }
+   ]
+  },
+  "shot2-upload": {
+   "file": "clips/shot2-upload.mp4",
+   "duration": 29,
+   "marks": [
+    {
+     "label": "type opponent",
+     "t": 1.2046148777008057,
+     "boxes": {
+      "opponent": {
+       "x": 341,
+       "y": 439,
+       "w": 456,
+       "h": 39
+      },
+      "form": {
+       "x": 320,
+       "y": 335,
+       "w": 1280,
+       "h": 524
+      },
+      "submit": {
+       "x": 1348,
+       "y": 798,
+       "w": 231,
+       "h": 44
+      }
+     }
+    },
+    {
+     "label": "click Analyse sample footage",
+     "t": 3.9766149520874023,
+     "boxes": {
+      "submit": {
+       "x": 1348,
+       "y": 798,
+       "w": 231,
+       "h": 44
+      }
+     }
+    },
+    {
+     "label": "analysis page",
+     "t": 4.956614971160889
+    },
+    {
+     "label": "stage 1 of 7",
+     "t": 5.10061502456665,
+     "boxes": {
+      "pipelinePanel": {
+       "x": 320,
+       "y": 371,
+       "w": 758,
+       "h": 542
+      },
+      "stageList": {
+       "x": 341,
+       "y": 520,
+       "w": 716,
+       "h": 372
+      },
+      "scanFrame": {
+       "x": 1102,
+       "y": 371,
+       "w": 498,
+       "h": 280
+      },
+      "scoreboard": {
+       "x": 320,
+       "y": 241,
+       "w": 1280,
+       "h": 106
+      }
+     }
+    },
+    {
+     "label": "stage 2 of 7",
+     "t": 7.3426148891448975,
+     "boxes": {
+      "pipelinePanel": {
+       "x": 320,
+       "y": 371,
+       "w": 758,
+       "h": 558
+      },
+      "stageList": {
+       "x": 341,
+       "y": 520,
+       "w": 716,
+       "h": 388
+      },
+      "scanFrame": {
+       "x": 1102,
+       "y": 371,
+       "w": 498,
+       "h": 280
+      },
+      "scoreboard": {
+       "x": 320,
+       "y": 241,
+       "w": 1280,
+       "h": 106
+      }
+     }
+    },
+    {
+     "label": "stage 3 of 7",
+     "t": 8.841614961624146,
+     "boxes": {
+      "pipelinePanel": {
+       "x": 320,
+       "y": 371,
+       "w": 758,
+       "h": 566
+      },
+      "stageList": {
+       "x": 341,
+       "y": 520,
+       "w": 716,
+       "h": 396
+      },
+      "scanFrame": {
+       "x": 1102,
+       "y": 371,
+       "w": 498,
+       "h": 280
+      },
+      "scoreboard": {
+       "x": 320,
+       "y": 241,
+       "w": 1280,
+       "h": 106
+      }
+     }
+    },
+    {
+     "label": "stage 4 of 7",
+     "t": 10.346614837646484,
+     "boxes": {
+      "pipelinePanel": {
+       "x": 320,
+       "y": 371,
+       "w": 758,
+       "h": 574
+      },
+      "stageList": {
+       "x": 341,
+       "y": 520,
+       "w": 716,
+       "h": 404
+      },
+      "scanFrame": {
+       "x": 1102,
+       "y": 371,
+       "w": 498,
+       "h": 280
+      },
+      "scoreboard": {
+       "x": 320,
+       "y": 241,
+       "w": 1280,
+       "h": 106
+      }
+     }
+    },
+    {
+     "label": "stage 5 of 7",
+     "t": 11.859614849090576,
+     "boxes": {
+      "pipelinePanel": {
+       "x": 320,
+       "y": 371,
+       "w": 758,
+       "h": 582
+      },
+      "stageList": {
+       "x": 341,
+       "y": 520,
+       "w": 716,
+       "h": 412
+      },
+      "scanFrame": {
+       "x": 1102,
+       "y": 371,
+       "w": 498,
+       "h": 280
+      },
+      "scoreboard": {
+       "x": 320,
+       "y": 241,
+       "w": 1280,
+       "h": 106
+      }
+     }
+    },
+    {
+     "label": "stage 6 of 7",
+     "t": 13.521615028381348,
+     "boxes": {
+      "pipelinePanel": {
+       "x": 320,
+       "y": 371,
+       "w": 758,
+       "h": 590
+      },
+      "stageList": {
+       "x": 341,
+       "y": 520,
+       "w": 716,
+       "h": 420
+      },
+      "scanFrame": {
+       "x": 1102,
+       "y": 371,
+       "w": 498,
+       "h": 280
+      },
+      "scoreboard": {
+       "x": 320,
+       "y": 241,
+       "w": 1280,
+       "h": 106
+      }
+     }
+    },
+    {
+     "label": "stage 7 of 7",
+     "t": 18.03461503982544,
+     "boxes": {
+      "pipelinePanel": {
+       "x": 320,
+       "y": 371,
+       "w": 758,
+       "h": 598
+      },
+      "stageList": {
+       "x": 341,
+       "y": 520,
+       "w": 716,
+       "h": 428
+      },
+      "scanFrame": {
+       "x": 1102,
+       "y": 371,
+       "w": 498,
+       "h": 280
+      },
+      "scoreboard": {
+       "x": 320,
+       "y": 241,
+       "w": 1280,
+       "h": 106
+      }
+     }
+    },
+    {
+     "label": "analysis complete: cards appear",
+     "t": 20.376614809036255
+    },
+    {
+     "label": "Rayan card shows 74",
+     "t": 20.506614923477173,
+     "boxes": {
+      "rayanCard": {
+       "x": 324,
+       "y": 609,
+       "w": 224,
+       "h": 254
+      },
+      "rayanCardChipsAndRating": {
+       "x": 323,
+       "y": 608,
+       "w": 225,
+       "h": 339
+      },
+      "cardsGrid": {
+       "x": 320,
+       "y": 590,
+       "w": 1280,
+       "h": 1110
+      },
+      "scoreboard": {
+       "x": 320,
+       "y": 241,
+       "w": 1280,
+       "h": 134
+      },
+      "summaryTiles": {
+       "x": 320,
+       "y": 399,
+       "w": 1280,
+       "h": 105
+      },
+      "tabs": {
+       "x": 320,
+       "y": 528,
+       "w": 1280,
+       "h": 42
+      }
+     }
+    },
+    {
+     "label": "Rayan card shows 77",
+     "t": 21.038614988327026,
+     "boxes": {
+      "rayanCard": {
+       "x": 321,
+       "y": 591,
+       "w": 230,
+       "h": 261
+      },
+      "rayanCardChipsAndRating": {
+       "x": 320,
+       "y": 590,
+       "w": 232,
+       "h": 349
+      },
+      "cardsGrid": {
+       "x": 320,
+       "y": 590,
+       "w": 1280,
+       "h": 1110
+      },
+      "scoreboard": {
+       "x": 320,
+       "y": 241,
+       "w": 1280,
+       "h": 134
+      },
+      "summaryTiles": {
+       "x": 320,
+       "y": 399,
+       "w": 1280,
+       "h": 105
+      },
+      "tabs": {
+       "x": 320,
+       "y": 528,
+       "w": 1280,
+       "h": 42
+      }
+     }
+    },
+    {
+     "label": "toast",
+     "t": 22.583614826202393,
+     "boxes": {
+      "toast": {
+       "x": 1596,
+       "y": 1020,
+       "w": 308,
+       "h": 44
+      }
+     }
+    },
+    {
+     "label": "end",
+     "t": 28.584614992141724
+    }
+   ]
+  },
+  "shot3-profile": {
+   "file": "clips/shot3-profile.mp4",
+   "duration": 13.433333,
+   "marks": [
+    {
+     "label": "card and rating history",
+     "t": 0.007370948791503906,
+     "boxes": {
+      "playerCard": {
+       "x": 321,
+       "y": 215,
+       "w": 298,
+       "h": 339
+      },
+      "name": {
+       "x": 320,
+       "y": 108,
+       "w": 317,
+       "h": 35
+      },
+      "ratingHistory": {
+       "x": 644,
+       "y": 416,
+       "w": 956,
+       "h": 363
+      },
+      "ratingChart": {
+       "x": 665,
+       "y": 518,
+       "w": 914,
+       "h": 240
+      },
+      "newPoint77": {
+       "x": 1524,
+       "y": 546,
+       "w": 18,
+       "h": 17
+      },
+      "rankBadge": {
+       "x": 1447,
+       "y": 235,
+       "w": 132,
+       "h": 45
+      }
+     }
+    },
+    {
+     "label": "scroll to heat map",
+     "t": 4.514370918273926
+    },
+    {
+     "label": "heat map in view",
+     "t": 7.5323710441589355,
+     "boxes": {
+      "heatMapSection": {
+       "x": 644,
+       "y": 89,
+       "w": 956,
+       "h": 705
+      },
+      "pitch": {
+       "x": 666,
+       "y": 279,
+       "w": 696,
+       "h": 445
+      },
+      "zones": {
+       "x": 1387,
+       "y": 278,
+       "w": 192,
+       "h": 357
+      },
+      "matchChips": {
+       "x": 665,
+       "y": 191,
+       "w": 914,
+       "h": 71
+      },
+      "playerCard": {
+       "x": 321,
+       "y": 81,
+       "w": 298,
+       "h": 339
+      },
+      "seasonTiles": {
+       "x": 644,
+       "y": 818,
+       "w": 956,
+       "h": 225
+      }
+     }
+    },
+    {
+     "label": "end",
+     "t": 13.034371137619019
+    }
+   ]
+  },
+  "shot4-scout": {
+   "file": "clips/shot4-scout.mp4",
+   "duration": 19.333333,
+   "marks": [
+    {
+     "label": "type brief",
+     "t": 1.0331649780273438,
+     "boxes": {
+      "aiPanel": {
+       "x": 320,
+       "y": 286,
+       "w": 1280,
+       "h": 271
+      },
+      "brief": {
+       "x": 346,
+       "y": 374,
+       "w": 1228,
+       "h": 67
+      },
+      "anonymousBanner": {
+       "x": 341,
+       "y": 203,
+       "w": 862,
+       "h": 42
+      }
+     }
+    },
+    {
+     "label": "submit (Enter)",
+     "t": 5.735165119171143,
+     "boxes": {
+      "brief": {
+       "x": 346,
+       "y": 374,
+       "w": 1228,
+       "h": 67
+      },
+      "findButton": {
+       "x": 1424,
+       "y": 441,
+       "w": 138,
+       "h": 40
+      }
+     }
+    },
+    {
+     "label": "loading steps",
+     "t": 5.794165134429932,
+     "boxes": {
+      "loading": {
+       "x": 345,
+       "y": 514,
+       "w": 1230,
+       "h": 102
+      },
+      "aiPanel": {
+       "x": 320,
+       "y": 286,
+       "w": 1280,
+       "h": 355
+      }
+     }
+    },
+    {
+     "label": "AI result appears",
+     "t": 10.47216510772705,
+     "boxes": {
+      "aiPanel": {
+       "x": 320,
+       "y": 286,
+       "w": 1280,
+       "h": 843
+      },
+      "briefQuote": {
+       "x": 345,
+       "y": 535,
+       "w": 294,
+       "h": 22
+      },
+      "filterChips": {
+       "x": 345,
+       "y": 569,
+       "w": 294,
+       "h": 22
+      },
+      "pick1": {
+       "x": 345,
+       "y": 648,
+       "w": 232,
+       "h": 409
+      },
+      "pick1Card": {
+       "x": 346,
+       "y": 649,
+       "w": 230,
+       "h": 316
+      },
+      "pick1Reason": {
+       "x": 345,
+       "y": 976,
+       "w": 232,
+       "h": 81
+      },
+      "rank1Badge": {
+       "x": 442,
+       "y": 638,
+       "w": 38,
+       "h": 22
+      },
+      "picks": {
+       "x": 321,
+       "y": 632,
+       "w": 1278,
+       "h": 437
+      }
+     }
+    },
+    {
+     "label": "scrolled onto the picks",
+     "t": 13.899165153503418,
+     "boxes": {
+      "aiPanel": {
+       "x": 320,
+       "y": -150,
+       "w": 1280,
+       "h": 843
+      },
+      "briefQuote": {
+       "x": 345,
+       "y": 99,
+       "w": 294,
+       "h": 22
+      },
+      "filterChips": {
+       "x": 345,
+       "y": 133,
+       "w": 294,
+       "h": 22
+      },
+      "pick1": {
+       "x": 345,
+       "y": 212,
+       "w": 232,
+       "h": 409
+      },
+      "pick1Card": {
+       "x": 346,
+       "y": 209,
+       "w": 230,
+       "h": 316
+      },
+      "pick1Reason": {
+       "x": 345,
+       "y": 540,
+       "w": 232,
+       "h": 81
+      },
+      "rank1Badge": {
+       "x": 442,
+       "y": 202,
+       "w": 38,
+       "h": 22
+      },
+      "picks": {
+       "x": 321,
+       "y": 196,
+       "w": 1278,
+       "h": 437
+      }
+     }
+    },
+    {
+     "label": "end",
+     "t": 18.904165029525757
+    }
+   ]
+  },
+  "shot5-unlock": {
+   "file": "clips/shot5-unlock.mp4",
+   "duration": 27.533333,
+   "marks": [
+    {
+     "label": "open #1 profile",
+     "t": 0.8121390342712402,
+     "boxes": {
+      "pick1Card": {
+       "x": 346,
+       "y": 209,
+       "w": 230,
+       "h": 316
+      }
+     }
+    },
+    {
+     "label": "locked profile",
+     "t": 3.2891390323638916,
+     "boxes": {
+      "title": {
+       "x": 320,
+       "y": 108,
+       "w": 519,
+       "h": 35
+      },
+      "requestContact": {
+       "x": 1353,
+       "y": 108,
+       "w": 247,
+       "h": 40
+      },
+      "lockedPanel": {
+       "x": 644,
+       "y": 2538,
+       "w": 956,
+       "h": 268
+      },
+      "playerCard": {
+       "x": 321,
+       "y": 215,
+       "w": 298,
+       "h": 357
+      }
+     }
+    },
+    {
+     "label": "click Request contact",
+     "t": 4.492139101028442
+    },
+    {
+     "label": "upgrade dialog",
+     "t": 6.277138948440552,
+     "boxes": {
+      "dialog": {
+       "x": 624,
+       "y": 267,
+       "w": 672,
+       "h": 546
+      },
+      "continueButton": {
+       "x": 645,
+       "y": 700,
+       "w": 630,
+       "h": 44
+      }
+     }
+    },
+    {
+     "label": "demo checkout (Mollie stand-in)",
+     "t": 9.557138919830322,
+     "boxes": {
+      "checkout": {
+       "x": 736,
+       "y": 370,
+       "w": 448,
+       "h": 519
+      },
+      "payButton": {
+       "x": 761,
+       "y": 739,
+       "w": 398,
+       "h": 44
+      },
+      "mollie": {
+       "x": 902,
+       "y": 847,
+       "w": 73,
+       "h": 16
+      }
+     }
+    },
+    {
+     "label": "click Pay",
+     "t": 11.361139059066772
+    },
+    {
+     "label": "Scout Pro is active",
+     "t": 12.677139043807983,
+     "boxes": {
+      "panel": {
+       "x": 704,
+       "y": 128,
+       "w": 512,
+       "h": 397
+      },
+      "backButton": {
+       "x": 753,
+       "y": 452,
+       "w": 153,
+       "h": 40
+      }
+     }
+    },
+    {
+     "label": "click Back to the player",
+     "t": 14.48413896560669
+    },
+    {
+     "label": "name revealed: Rayan Morel",
+     "t": 16.227138996124268,
+     "boxes": {
+      "title": {
+       "x": 320,
+       "y": 108,
+       "w": 317,
+       "h": 35
+      },
+      "playerCard": {
+       "x": 321,
+       "y": 215,
+       "w": 298,
+       "h": 339
+      },
+      "requestContact": {
+       "x": 1434,
+       "y": 108,
+       "w": 166,
+       "h": 40
+      }
+     }
+    },
+    {
+     "label": "click Request contact (Pro)",
+     "t": 19.029139041900635
+    },
+    {
+     "label": "contact dialog",
+     "t": 20.41313910484314,
+     "boxes": {
+      "dialog": {
+       "x": 704,
+       "y": 259,
+       "w": 512,
+       "h": 561
+      },
+      "message": {
+       "x": 725,
+       "y": 458,
+       "w": 470,
+       "h": 223
+      },
+      "send": {
+       "x": 1073,
+       "y": 768,
+       "w": 122,
+       "h": 40
+      }
+     }
+    },
+    {
+     "label": "click Send request",
+     "t": 22.41813898086548
+    },
+    {
+     "label": "request sent",
+     "t": 23.393139123916626,
+     "boxes": {
+      "toast": {
+       "x": 1715,
+       "y": 1049,
+       "w": 177,
+       "h": 39
+      },
+      "statusBadge": {
+       "x": 1390,
+       "y": 113,
+       "w": 210,
+       "h": 30
+      }
+     }
+    },
+    {
+     "label": "end",
+     "t": 26.893139123916626
+    }
+   ]
+  },
+  "shot6-accept": {
+   "file": "clips/shot6-accept.mp4",
+   "duration": 8.133333,
+   "marks": [
+    {
+     "label": "player inbox",
+     "t": -0.001477956771850586,
+     "boxes": {
+      "request": {
+       "x": 320,
+       "y": 215,
+       "w": 1280,
+       "h": 331
+      },
+      "message": {
+       "x": 341,
+       "y": 292,
+       "w": 1238,
+       "h": 185
+      },
+      "acceptButton": {
+       "x": 1514,
+       "y": 493,
+       "w": 65,
+       "h": 32
+      },
+      "declineButton": {
+       "x": 1437,
+       "y": 493,
+       "w": 69,
+       "h": 32
+      }
+     }
+    },
+    {
+     "label": "click Accept",
+     "t": 2.4985220432281494
+    },
+    {
+     "label": "accepted",
+     "t": 3.707521915435791,
+     "boxes": {
+      "toast": {
+       "x": 1554,
+       "y": 1002,
+       "w": 350,
+       "h": 62
+      },
+      "request": {
+       "x": 320,
+       "y": 215,
+       "w": 1280,
+       "h": 343
+      },
+      "statusBadge": {
+       "x": 1495,
+       "y": 236,
+       "w": 84,
+       "h": 22
+      }
+     }
+    },
+    {
+     "label": "end",
+     "t": 7.716521978378296
+    }
+   ]
+  },
+  "01-home": {
+   "file": "clips/01-home.mp4",
+   "duration": 13.566667,
+   "marks": []
+  },
+  "02-upload": {
+   "file": "clips/02-upload.mp4",
+   "duration": 4.733333,
+   "marks": []
+  },
+  "03-analysis": {
+   "file": "clips/03-analysis.mp4",
+   "duration": 16.433333,
+   "marks": []
+  },
+  "04-reveal": {
+   "file": "clips/04-reveal.mp4",
+   "duration": 6.7,
+   "marks": []
+  },
+  "05-profile-history": {
+   "file": "clips/05-profile-history.mp4",
+   "duration": 5.033333,
+   "marks": []
+  },
+  "06-heatmap": {
+   "file": "clips/06-heatmap.mp4",
+   "duration": 7.5,
+   "marks": []
+  },
+  "07-ai-scout": {
+   "file": "clips/07-ai-scout.mp4",
+   "duration": 16.866667,
+   "marks": []
+  },
+  "08-unlock": {
+   "file": "clips/08-unlock.mp4",
+   "duration": 17.9,
+   "marks": []
+  },
+  "09-contact-accept": {
+   "file": "clips/09-contact-accept.mp4",
+   "duration": 12.6,
+   "marks": []
+  }
+ },
+ "manifest": {
+  "generated": "2026-11-28T16:08:02.607Z",
+  "format": "1920x1080, 30 fps, H.264 yuv420p, no audio",
+  "timing": "Moment times are when the DOM changed (polled during the recording). CSS fade-ins make some changes VISIBLE 0.1-0.5 s later (cards, AI result, dialogs); navigation and clicks are within ~0.05 s. keyMoments marked VISUAL were checked frame by frame.",
+  "coordinates": "Boxes are {x, y, w, h} in pixels of the 1920x1080 frame at that moment (page viewport); a box may extend past the frame edge. Boxes measured mid-animation (cards fading/scaling in) can be a few pixels off.",
+  "handles": "0.5 s before the first action and after the last one",
+  "source": "Recorded in real time from the app (headless Chrome, CDP screencast); scripts in launch-video/scripts (shots.mjs, frames2clip.mjs, cut.mjs).",
+  "clips": [
+   {
+    "file": "01-home.mp4",
+    "duration": 13.567,
+    "about": "Home page as a free recruiter: the three.js talent radar sweeping behind the featured (anonymous) card for ~7 s, then a slow scroll to the stat tiles, \"How it works\" and the \"Rising fast\" cards.",
+    "keyMoments": [
+     "radar sweeps behind the featured card 0-7 s",
+     "scroll to the stat tiles 7-10.24 s"
+    ],
+    "source": "raw/shot1-home.mp4 0.00-13.55 s",
+    "moments": [
+     {
+      "t": 0,
+      "label": "hero still",
+      "boxes": {
+       "headline": {
+        "x": 361,
+        "y": 161,
+        "w": 672,
+        "h": 126
+       },
+       "featuredCard": {
+        "x": 1244,
+        "y": 130,
+        "w": 298,
+        "h": 357
+       },
+       "radar": {
+        "x": 915,
+        "y": -39,
+        "w": 900,
+        "h": 700
+       },
+       "statTiles": {
+        "x": 320,
+        "y": 590,
+        "w": 1280,
+        "h": 105
+       },
+       "discoverButton": {
+        "x": 361,
+        "y": 423,
+        "w": 181,
+        "h": 44
+       }
+      }
+     },
+     {
+      "t": 7,
+      "label": "scroll start"
+     },
+     {
+      "t": 10.24,
+      "label": "scroll end: stat tiles, how it works, rising fast",
+      "boxes": {
+       "statTiles": {
+        "x": 320,
+        "y": 120,
+        "w": 1280,
+        "h": 105
+       },
+       "howItWorks": {
+        "x": 320,
+        "y": 281,
+        "w": 1280,
+        "h": 164
+       },
+       "risingFast": {
+        "x": 321,
+        "y": 501,
+        "w": 166,
+        "h": 218
+       }
+      }
+     }
+    ]
+   },
+   {
+    "file": "02-upload.mp4",
+    "duration": 4.733,
+    "about": "Club view, /matches/new: the opponent \"US Clairval\" is typed, no video, click on \"Analyse sample footage\".",
+    "keyMoments": [
+     "typing \"US Clairval\" from 0.5 s",
+     "click \"Analyse sample footage\" at 3.27 s"
+    ],
+    "source": "raw/shot2-upload.mp4 0.70-5.46 s",
+    "moments": [
+     {
+      "t": 0.5,
+      "label": "type opponent",
+      "boxes": {
+       "opponent": {
+        "x": 341,
+        "y": 439,
+        "w": 456,
+        "h": 39
+       },
+       "form": {
+        "x": 320,
+        "y": 335,
+        "w": 1280,
+        "h": 524
+       },
+       "submit": {
+        "x": 1348,
+        "y": 798,
+        "w": 231,
+        "h": 44
+       }
+      }
+     },
+     {
+      "t": 3.27,
+      "label": "click Analyse sample footage",
+      "boxes": {
+       "submit": {
+        "x": 1348,
+        "y": 798,
+        "w": 231,
+        "h": 44
+       }
+      }
+     },
+     {
+      "t": 4.25,
+      "label": "analysis page"
+     },
+     {
+      "t": 4.4,
+      "label": "stage 1 of 7",
+      "boxes": {
+       "pipelinePanel": {
+        "x": 320,
+        "y": 371,
+        "w": 758,
+        "h": 542
+       },
+       "stageList": {
+        "x": 341,
+        "y": 520,
+        "w": 716,
+        "h": 372
+       },
+       "scanFrame": {
+        "x": 1102,
+        "y": 371,
+        "w": 498,
+        "h": 280
+       },
+       "scoreboard": {
+        "x": 320,
+        "y": 241,
+        "w": 1280,
+        "h": 106
+       }
+      }
+     }
+    ]
+   },
+   {
+    "file": "03-analysis.mp4",
+    "duration": 16.433,
+    "about": "The match page while the (simulated) engine runs: the 7 stages tick one by one next to the scanning frame. Speed it up in the edit if needed.",
+    "keyMoments": [
+     "stage 1 of 7 at 0.64 s",
+     "stage 2 of 7 at 2.89 s",
+     "stage 3 of 7 at 4.38 s",
+     "stage 4 of 7 at 5.89 s",
+     "stage 5 of 7 at 7.4 s",
+     "stage 6 of 7 at 9.07 s",
+     "stage 7 of 7 at 13.58 s"
+    ],
+    "source": "raw/shot2-upload.mp4 4.46-20.88 s",
+    "moments": [
+     {
+      "t": 0.5,
+      "label": "analysis page"
+     },
+     {
+      "t": 0.64,
+      "label": "stage 1 of 7",
+      "boxes": {
+       "pipelinePanel": {
+        "x": 320,
+        "y": 371,
+        "w": 758,
+        "h": 542
+       },
+       "stageList": {
+        "x": 341,
+        "y": 520,
+        "w": 716,
+        "h": 372
+       },
+       "scanFrame": {
+        "x": 1102,
+        "y": 371,
+        "w": 498,
+        "h": 280
+       },
+       "scoreboard": {
+        "x": 320,
+        "y": 241,
+        "w": 1280,
+        "h": 106
+       }
+      }
+     },
+     {
+      "t": 2.89,
+      "label": "stage 2 of 7",
+      "boxes": {
+       "pipelinePanel": {
+        "x": 320,
+        "y": 371,
+        "w": 758,
+        "h": 558
+       },
+       "stageList": {
+        "x": 341,
+        "y": 520,
+        "w": 716,
+        "h": 388
+       },
+       "scanFrame": {
+        "x": 1102,
+        "y": 371,
+        "w": 498,
+        "h": 280
+       },
+       "scoreboard": {
+        "x": 320,
+        "y": 241,
+        "w": 1280,
+        "h": 106
+       }
+      }
+     },
+     {
+      "t": 4.38,
+      "label": "stage 3 of 7",
+      "boxes": {
+       "pipelinePanel": {
+        "x": 320,
+        "y": 371,
+        "w": 758,
+        "h": 566
+       },
+       "stageList": {
+        "x": 341,
+        "y": 520,
+        "w": 716,
+        "h": 396
+       },
+       "scanFrame": {
+        "x": 1102,
+        "y": 371,
+        "w": 498,
+        "h": 280
+       },
+       "scoreboard": {
+        "x": 320,
+        "y": 241,
+        "w": 1280,
+        "h": 106
+       }
+      }
+     },
+     {
+      "t": 5.89,
+      "label": "stage 4 of 7",
+      "boxes": {
+       "pipelinePanel": {
+        "x": 320,
+        "y": 371,
+        "w": 758,
+        "h": 574
+       },
+       "stageList": {
+        "x": 341,
+        "y": 520,
+        "w": 716,
+        "h": 404
+       },
+       "scanFrame": {
+        "x": 1102,
+        "y": 371,
+        "w": 498,
+        "h": 280
+       },
+       "scoreboard": {
+        "x": 320,
+        "y": 241,
+        "w": 1280,
+        "h": 106
+       }
+      }
+     },
+     {
+      "t": 7.4,
+      "label": "stage 5 of 7",
+      "boxes": {
+       "pipelinePanel": {
+        "x": 320,
+        "y": 371,
+        "w": 758,
+        "h": 582
+       },
+       "stageList": {
+        "x": 341,
+        "y": 520,
+        "w": 716,
+        "h": 412
+       },
+       "scanFrame": {
+        "x": 1102,
+        "y": 371,
+        "w": 498,
+        "h": 280
+       },
+       "scoreboard": {
+        "x": 320,
+        "y": 241,
+        "w": 1280,
+        "h": 106
+       }
+      }
+     },
+     {
+      "t": 9.07,
+      "label": "stage 6 of 7",
+      "boxes": {
+       "pipelinePanel": {
+        "x": 320,
+        "y": 371,
+        "w": 758,
+        "h": 590
+       },
+       "stageList": {
+        "x": 341,
+        "y": 520,
+        "w": 716,
+        "h": 420
+       },
+       "scanFrame": {
+        "x": 1102,
+        "y": 371,
+        "w": 498,
+        "h": 280
+       },
+       "scoreboard": {
+        "x": 320,
+        "y": 241,
+        "w": 1280,
+        "h": 106
+       }
+      }
+     },
+     {
+      "t": 13.58,
+      "label": "stage 7 of 7",
+      "boxes": {
+       "pipelinePanel": {
+        "x": 320,
+        "y": 371,
+        "w": 758,
+        "h": 598
+       },
+       "stageList": {
+        "x": 341,
+        "y": 520,
+        "w": 716,
+        "h": 428
+       },
+       "scanFrame": {
+        "x": 1102,
+        "y": 371,
+        "w": 498,
+        "h": 280
+       },
+       "scoreboard": {
+        "x": 320,
+        "y": 241,
+        "w": 1280,
+        "h": 106
+       }
+      }
+     },
+     {
+      "t": 15.92,
+      "label": "analysis complete: cards appear"
+     },
+     {
+      "t": 16.05,
+      "label": "Rayan card shows 74",
+      "boxes": {
+       "rayanCard": {
+        "x": 324,
+        "y": 609,
+        "w": 224,
+        "h": 254
+       },
+       "rayanCardChipsAndRating": {
+        "x": 323,
+        "y": 608,
+        "w": 225,
+        "h": 339
+       },
+       "cardsGrid": {
+        "x": 320,
+        "y": 590,
+        "w": 1280,
+        "h": 1110
+       },
+       "scoreboard": {
+        "x": 320,
+        "y": 241,
+        "w": 1280,
+        "h": 134
+       },
+       "summaryTiles": {
+        "x": 320,
+        "y": 399,
+        "w": 1280,
+        "h": 105
+       },
+       "tabs": {
+        "x": 320,
+        "y": 528,
+        "w": 1280,
+        "h": 42
+       }
+      }
+     }
+    ]
+   },
+   {
+    "file": "04-reveal.mp4",
+    "duration": 6.7,
+    "about": "Analysis complete: score 4-1, summary tiles, then the Cards tab. Rayan Morel's card (first card, top left) counts up 74 -> 77 with a \"+3\" delta, attribute chips (SPD +2, FIN +2, TEC +4...) and \"Match rating 8.4\" under it; a toast \"Analysis complete: 15 cards updated\".",
+    "keyMoments": [
+     "VISUAL (checked frame by frame): the cards become visible at 1.00 s, Rayan’s card reads 74 from 1.00 to 1.20 s and 77 from 1.23 s (box: rayanCard at the 77 moment). The count-up is very fast: slow it down (e.g. 1.0-1.3 s at 0.25x) or fake the 74-75-76-77 roll in Remotion over the box.",
+     "toast \"Analysis complete: 15 cards updated\" at 2.71 s"
+    ],
+    "source": "raw/shot2-upload.mp4 19.88-26.58 s",
+    "moments": [
+     {
+      "t": 0.5,
+      "label": "analysis complete: cards appear"
+     },
+     {
+      "t": 0.63,
+      "label": "Rayan card shows 74",
+      "boxes": {
+       "rayanCard": {
+        "x": 324,
+        "y": 609,
+        "w": 224,
+        "h": 254
+       },
+       "rayanCardChipsAndRating": {
+        "x": 323,
+        "y": 608,
+        "w": 225,
+        "h": 339
+       },
+       "cardsGrid": {
+        "x": 320,
+        "y": 590,
+        "w": 1280,
+        "h": 1110
+       },
+       "scoreboard": {
+        "x": 320,
+        "y": 241,
+        "w": 1280,
+        "h": 134
+       },
+       "summaryTiles": {
+        "x": 320,
+        "y": 399,
+        "w": 1280,
+        "h": 105
+       },
+       "tabs": {
+        "x": 320,
+        "y": 528,
+        "w": 1280,
+        "h": 42
+       }
+      }
+     },
+     {
+      "t": 1.16,
+      "label": "Rayan card shows 77",
+      "boxes": {
+       "rayanCard": {
+        "x": 321,
+        "y": 591,
+        "w": 230,
+        "h": 261
+       },
+       "rayanCardChipsAndRating": {
+        "x": 320,
+        "y": 590,
+        "w": 232,
+        "h": 349
+       },
+       "cardsGrid": {
+        "x": 320,
+        "y": 590,
+        "w": 1280,
+        "h": 1110
+       },
+       "scoreboard": {
+        "x": 320,
+        "y": 241,
+        "w": 1280,
+        "h": 134
+       },
+       "summaryTiles": {
+        "x": 320,
+        "y": 399,
+        "w": 1280,
+        "h": 105
+       },
+       "tabs": {
+        "x": 320,
+        "y": 528,
+        "w": 1280,
+        "h": 42
+       }
+      }
+     },
+     {
+      "t": 2.71,
+      "label": "toast",
+      "boxes": {
+       "toast": {
+        "x": 1596,
+        "y": 1020,
+        "w": 308,
+        "h": 44
+       }
+      }
+     }
+    ]
+   },
+   {
+    "file": "05-profile-history.mp4",
+    "duration": 5.033,
+    "about": "Rayan Morel's profile as his club: the card (77, +3, POT 88), \"Rank in football #1\", the rating history with the new point 77 on 28 Nov.",
+    "keyMoments": [
+     "card 77 (+3) and the rating history with the new point 77 (box: newPoint77) visible from 0 s"
+    ],
+    "source": "raw/shot3-profile.mp4 0.00-5.01 s",
+    "moments": [
+     {
+      "t": 0.01,
+      "label": "card and rating history",
+      "boxes": {
+       "playerCard": {
+        "x": 321,
+        "y": 215,
+        "w": 298,
+        "h": 339
+       },
+       "name": {
+        "x": 320,
+        "y": 108,
+        "w": 317,
+        "h": 35
+       },
+       "ratingHistory": {
+        "x": 644,
+        "y": 416,
+        "w": 956,
+        "h": 363
+       },
+       "ratingChart": {
+        "x": 665,
+        "y": 518,
+        "w": 914,
+        "h": 240
+       },
+       "newPoint77": {
+        "x": 1524,
+        "y": 546,
+        "w": 18,
+        "h": 17
+       },
+       "rankBadge": {
+        "x": 1447,
+        "y": 235,
+        "w": 132,
+        "h": 45
+       }
+      }
+     },
+     {
+      "t": 4.51,
+      "label": "scroll to heat map"
+     }
+    ]
+   },
+   {
+    "file": "06-heatmap.mp4",
+    "duration": 7.5,
+    "about": "Slow scroll from the rating history down to the heat map: where Rayan plays (85% in the final third), the match chips, the season tiles.",
+    "keyMoments": [
+     "scroll 0.5-3.52 s",
+     "heat map fully in view at 3.52 s"
+    ],
+    "source": "raw/shot3-profile.mp4 4.01-11.53 s",
+    "moments": [
+     {
+      "t": 0.5,
+      "label": "scroll to heat map"
+     },
+     {
+      "t": 3.52,
+      "label": "heat map in view",
+      "boxes": {
+       "heatMapSection": {
+        "x": 644,
+        "y": 89,
+        "w": 956,
+        "h": 705
+       },
+       "pitch": {
+        "x": 666,
+        "y": 279,
+        "w": 696,
+        "h": 445
+       },
+       "zones": {
+        "x": 1387,
+        "y": 278,
+        "w": 192,
+        "h": 357
+       },
+       "matchChips": {
+        "x": 665,
+        "y": 191,
+        "w": 914,
+        "h": 71
+       },
+       "playerCard": {
+        "x": 321,
+        "y": 81,
+        "w": 298,
+        "h": 339
+       },
+       "seasonTiles": {
+        "x": 644,
+        "y": 818,
+        "w": 956,
+        "h": 225
+       }
+      }
+     }
+    ]
+   },
+   {
+    "file": "07-ai-scout.mp4",
+    "duration": 16.867,
+    "about": "Discover as a free recruiter: \"A young striker with a big potential\" typed into the AI scout, the three loading steps (real OpenAI call), then the ranked picks: #1 \"Prospect FB-4240\" (Rayan, anonymous) with the AI's reason; a slow scroll onto the picks.",
+    "keyMoments": [
+     "typing the brief from 0.5 s",
+     "submitted at 5.2 s, loading steps until 9.94 s",
+     "AI result appears at 9.94 s: #1 Prospect FB-4240 + its reason (boxes: pick1Card, pick1Reason)"
+    ],
+    "source": "raw/shot4-scout.mp4 0.53-17.40 s",
+    "moments": [
+     {
+      "t": 0.5,
+      "label": "type brief",
+      "boxes": {
+       "aiPanel": {
+        "x": 320,
+        "y": 286,
+        "w": 1280,
+        "h": 271
+       },
+       "brief": {
+        "x": 346,
+        "y": 374,
+        "w": 1228,
+        "h": 67
+       },
+       "anonymousBanner": {
+        "x": 341,
+        "y": 203,
+        "w": 862,
+        "h": 42
+       }
+      }
+     },
+     {
+      "t": 5.2,
+      "label": "submit (Enter)",
+      "boxes": {
+       "brief": {
+        "x": 346,
+        "y": 374,
+        "w": 1228,
+        "h": 67
+       },
+       "findButton": {
+        "x": 1424,
+        "y": 441,
+        "w": 138,
+        "h": 40
+       }
+      }
+     },
+     {
+      "t": 5.26,
+      "label": "loading steps",
+      "boxes": {
+       "loading": {
+        "x": 345,
+        "y": 514,
+        "w": 1230,
+        "h": 102
+       },
+       "aiPanel": {
+        "x": 320,
+        "y": 286,
+        "w": 1280,
+        "h": 355
+       }
+      }
+     },
+     {
+      "t": 9.94,
+      "label": "AI result appears",
+      "boxes": {
+       "aiPanel": {
+        "x": 320,
+        "y": 286,
+        "w": 1280,
+        "h": 843
+       },
+       "briefQuote": {
+        "x": 345,
+        "y": 535,
+        "w": 294,
+        "h": 22
+       },
+       "filterChips": {
+        "x": 345,
+        "y": 569,
+        "w": 294,
+        "h": 22
+       },
+       "pick1": {
+        "x": 345,
+        "y": 648,
+        "w": 232,
+        "h": 409
+       },
+       "pick1Card": {
+        "x": 346,
+        "y": 649,
+        "w": 230,
+        "h": 316
+       },
+       "pick1Reason": {
+        "x": 345,
+        "y": 976,
+        "w": 232,
+        "h": 81
+       },
+       "rank1Badge": {
+        "x": 442,
+        "y": 638,
+        "w": 38,
+        "h": 22
+       },
+       "picks": {
+        "x": 321,
+        "y": 632,
+        "w": 1278,
+        "h": 437
+       }
+      }
+     },
+     {
+      "t": 13.37,
+      "label": "scrolled onto the picks",
+      "boxes": {
+       "aiPanel": {
+        "x": 320,
+        "y": -150,
+        "w": 1280,
+        "h": 843
+       },
+       "briefQuote": {
+        "x": 345,
+        "y": 99,
+        "w": 294,
+        "h": 22
+       },
+       "filterChips": {
+        "x": 345,
+        "y": 133,
+        "w": 294,
+        "h": 22
+       },
+       "pick1": {
+        "x": 345,
+        "y": 212,
+        "w": 232,
+        "h": 409
+       },
+       "pick1Card": {
+        "x": 346,
+        "y": 209,
+        "w": 230,
+        "h": 316
+       },
+       "pick1Reason": {
+        "x": 345,
+        "y": 540,
+        "w": 232,
+        "h": 81
+       },
+       "rank1Badge": {
+        "x": 442,
+        "y": 202,
+        "w": 38,
+        "h": 22
+       },
+       "picks": {
+        "x": 321,
+        "y": 196,
+        "w": 1278,
+        "h": 437
+       }
+      }
+     }
+    ]
+   },
+   {
+    "file": "08-unlock.mp4",
+    "duration": 17.9,
+    "about": "Click on the #1 card: the locked profile \"Prospect FB-4240\"; \"Request contact\" (Scout Pro) opens the upgrade dialog; \"Continue to payment\"; the demo checkout (stands for Mollie, EUR 99); Pay; \"Scout Pro is active\"; back to the player: the name \"Rayan Morel\" is now shown.",
+    "keyMoments": [
+     "locked profile at 2.98 s",
+     "upgrade dialog at 5.96 s",
+     "demo checkout at 9.24 s, Pay clicked at 11.05 s",
+     "\"Scout Pro is active\" at 12.37 s",
+     "name \"Rayan Morel\" revealed at 15.91 s (box: title)"
+    ],
+    "source": "raw/shot5-unlock.mp4 0.31-18.23 s",
+    "moments": [
+     {
+      "t": 0.5,
+      "label": "open #1 profile",
+      "boxes": {
+       "pick1Card": {
+        "x": 346,
+        "y": 209,
+        "w": 230,
+        "h": 316
+       }
+      }
+     },
+     {
+      "t": 2.98,
+      "label": "locked profile",
+      "boxes": {
+       "title": {
+        "x": 320,
+        "y": 108,
+        "w": 519,
+        "h": 35
+       },
+       "requestContact": {
+        "x": 1353,
+        "y": 108,
+        "w": 247,
+        "h": 40
+       },
+       "playerCard": {
+        "x": 321,
+        "y": 215,
+        "w": 298,
+        "h": 357
+       }
+      }
+     },
+     {
+      "t": 4.18,
+      "label": "click Request contact"
+     },
+     {
+      "t": 5.96,
+      "label": "upgrade dialog",
+      "boxes": {
+       "dialog": {
+        "x": 624,
+        "y": 267,
+        "w": 672,
+        "h": 546
+       },
+       "continueButton": {
+        "x": 645,
+        "y": 700,
+        "w": 630,
+        "h": 44
+       }
+      }
+     },
+     {
+      "t": 9.24,
+      "label": "demo checkout (Mollie stand-in)",
+      "boxes": {
+       "checkout": {
+        "x": 736,
+        "y": 370,
+        "w": 448,
+        "h": 519
+       },
+       "payButton": {
+        "x": 761,
+        "y": 739,
+        "w": 398,
+        "h": 44
+       },
+       "mollie": {
+        "x": 902,
+        "y": 847,
+        "w": 73,
+        "h": 16
+       }
+      }
+     },
+     {
+      "t": 11.05,
+      "label": "click Pay"
+     },
+     {
+      "t": 12.37,
+      "label": "Scout Pro is active",
+      "boxes": {
+       "panel": {
+        "x": 704,
+        "y": 128,
+        "w": 512,
+        "h": 397
+       },
+       "backButton": {
+        "x": 753,
+        "y": 452,
+        "w": 153,
+        "h": 40
+       }
+      }
+     },
+     {
+      "t": 14.17,
+      "label": "click Back to the player"
+     },
+     {
+      "t": 15.91,
+      "label": "name revealed: Rayan Morel",
+      "boxes": {
+       "title": {
+        "x": 320,
+        "y": 108,
+        "w": 317,
+        "h": 35
+       },
+       "playerCard": {
+        "x": 321,
+        "y": 215,
+        "w": 298,
+        "h": 339
+       },
+       "requestContact": {
+        "x": 1434,
+        "y": 108,
+        "w": 166,
+        "h": 40
+       }
+      }
+     }
+    ]
+   },
+   {
+    "file": "09-contact-accept.mp4",
+    "duration": 12.6,
+    "about": "Part 1 (recruiter): \"Request contact\" -> the message dialog -> \"Send request\" -> toast \"Contact request sent\", badge \"Contact request: Pending\". Hard cut. Part 2 (player, /contacts): the request from Jordan Hale, click \"Accept\" -> \"Request accepted: your club's contact is shared\".",
+    "keyMoments": [
+     "message dialog at 1.88 s",
+     "\"Contact request sent\" at 4.86 s",
+     "hard cut to the player's inbox at 6.86 s",
+     "Accept clicked at 8.36 s, accepted at 9.57 s"
+    ],
+    "source": "raw/shot5-unlock.mp4 18.53-25.39 s + raw/shot6-accept.mp4 1.00-6.71 s",
+    "moments": [
+     {
+      "t": 0.5,
+      "label": "click Request contact (Pro)"
+     },
+     {
+      "t": 1.88,
+      "label": "contact dialog",
+      "boxes": {
+       "dialog": {
+        "x": 704,
+        "y": 259,
+        "w": 512,
+        "h": 561
+       },
+       "message": {
+        "x": 725,
+        "y": 458,
+        "w": 470,
+        "h": 223
+       },
+       "send": {
+        "x": 1073,
+        "y": 768,
+        "w": 122,
+        "h": 40
+       }
+      }
+     },
+     {
+      "t": 3.89,
+      "label": "click Send request"
+     },
+     {
+      "t": 4.86,
+      "label": "request sent",
+      "boxes": {
+       "toast": {
+        "x": 1715,
+        "y": 1049,
+        "w": 177,
+        "h": 39
+       },
+       "statusBadge": {
+        "x": 1390,
+        "y": 113,
+        "w": 210,
+        "h": 30
+       }
+      }
+     },
+     {
+      "t": 6.86,
+      "label": "hard cut to shot6-accept"
+     },
+     {
+      "t": 8.36,
+      "label": "click Accept"
+     },
+     {
+      "t": 9.57,
+      "label": "accepted",
+      "boxes": {
+       "toast": {
+        "x": 1554,
+        "y": 1002,
+        "w": 350,
+        "h": 62
+       },
+       "request": {
+        "x": 320,
+        "y": 215,
+        "w": 1280,
+        "h": 343
+       },
+       "statusBadge": {
+        "x": 1495,
+        "y": 236,
+        "w": 84,
+        "h": 22
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "voiceover": [
+  {
+   "id": "01-cold-open",
+   "file": "audio/voiceover/01-cold-open.mp3",
+   "start": 0.2,
+   "duration": 3.888,
+   "text": "Every Sunday, millions play. Nobody is watching."
+  },
+  {
+   "id": "02-logo",
+   "file": "audio/voiceover/02-logo.mp3",
+   "start": 4.9,
+   "duration": 3.192,
+   "text": "Talent Radar. Every match builds your card."
+  },
+  {
+   "id": "03-upload",
+   "file": "audio/voiceover/03-upload.mp3",
+   "start": 13.4,
+   "duration": 6.84,
+   "text": "Upload a match. Our engine finds every player, every action, and adjusts to the level of the league."
+  },
+  {
+   "id": "04-card",
+   "file": "audio/voiceover/04-card.mp3",
+   "start": 25,
+   "duration": 3.528,
+   "text": "And every player gets a card that moves with every game."
+  },
+  {
+   "id": "05-growth",
+   "file": "audio/voiceover/05-growth.mp3",
+   "start": 31.6,
+   "duration": 2.256,
+   "text": "Where they play. How they grow."
+  },
+  {
+   "id": "06-scout",
+   "file": "audio/voiceover/06-scout.mp3",
+   "start": 38,
+   "duration": 4.608,
+   "text": "Recruiters just describe who they need. Our AI scout finds them."
+  },
+  {
+   "id": "07-trust",
+   "file": "audio/voiceover/07-trust.mp3",
+   "start": 46.6,
+   "duration": 4.488,
+   "text": "Anonymous until they pay. And the player always decides."
+  },
+  {
+   "id": "08-end",
+   "file": "audio/voiceover/08-end.mp3",
+   "start": 55,
+   "duration": 2.52,
+   "text": "Talent Radar. Get seen."
+  }
+ ],
+ "music": {
+  "file": "audio/music.mp3",
+  "duration": 61.048163
+ }
+}

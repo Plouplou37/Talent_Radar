@@ -37,3 +37,15 @@ Thumbs.db
 
 # Local Docker overrides
 docker-compose.override.yml
+
+# Launch video: Remotion build output and renders
+launch-video/remotion/node_modules/
+launch-video/remotion/out/
+launch-video/*.mp4
+
+# Launch video: rendered files stay out of git (the scripts are versioned)
+launch-video/clips/
+launch-video/frames/
+# Voice-over takes that were not kept, and the voice samples
+launch-video/audio/voice-samples/
+launch-video/audio/voiceover-*/
