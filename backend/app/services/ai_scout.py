@@ -140,6 +140,7 @@ A recruiter describes the player they need. Map their words to the catalogue you
 Leave a field null (or the list empty) rather than guess. Positions are "KEY" (any side) or "KEY:variant" (one side or speciality) of the chosen sport.
 Set attribute minimums, between {ATTRIBUTE_MIN} and {ATTRIBUTE_MAX}, only for the qualities the recruiter asked for, with attribute keys of the chosen sport.
 "Young", "prospect" or "for the future" means sort "potential" (or "youngest" when age is what matters); otherwise sort "overall", or "rising" for a player in form.
+Set a profile only when the recruiter describes a style of play in so many words ("defensive", "creative", "athletic", "complete"); never infer it from the position: a striker is not necessarily "attacking", a centre-back not necessarily "defensive".
 If the sport is not said but a position makes it clear, set the sport. Set a region only if the recruiter names one of the catalogue.
 Write the summary as one short sentence restating the need, in English, even if the brief is in another language."""
 

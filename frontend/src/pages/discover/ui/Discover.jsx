@@ -5,6 +5,7 @@ import { useMeta } from '@/entities/meta';
 import { PlayerCard, playersApi } from '@/entities/player';
 import { useRecruiter } from '@/entities/recruiter';
 import { useViewer } from '@/entities/viewer';
+import { AiScoutPanel } from '@/features/ai-scout';
 import { ShortlistButton } from '@/features/shortlist-toggle';
 import { UpgradeBanner } from '@/features/upgrade';
 import { errorMessage } from '@/shared/api';
@@ -145,6 +146,22 @@ const Discover = () => {
   const players = data || [];
   const filtered = FILTERS.some(key => key !== 'sort' && filters[key]);
 
+  /** The AI scout's filters replace the page's own (the search box included). */
+  const applyAi = values => {
+    const next = new URLSearchParams(params);
+    FILTERS.forEach(key => next.delete(key));
+    Object.entries(values).forEach(([key, value]) => {
+      if (FILTERS.includes(key)) next.set(key, value);
+    });
+    if (next.get('sort') === 'overall') next.delete('sort');
+    // The box and the sliders hold their own value: they take the new one now,
+    // so their rested values match the address and write nothing back.
+    setSearch('');
+    setMinimum(Number(values.min_overall) || OVERALL_MIN);
+    setMinimums(readMinimums(values.attrs));
+    setParams(next, { replace: true });
+  };
+
   const clear = () => {
     setSearch('');
     setMinimum(OVERALL_MIN);
@@ -172,6 +189,15 @@ const Discover = () => {
       />
 
       {isRecruiter && <UpgradeBanner />}
+
+      {isRecruiter && (
+        <AiScoutPanel
+          onApply={applyAi}
+          cardFooter={player => (
+            <ShortlistButton playerId={player.id} size="sm" className="w-full" />
+          )}
+        />
+      )}
 
       <Tabs
         tabs={sportTabs}
