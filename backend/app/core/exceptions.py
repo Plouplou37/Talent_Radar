@@ -35,3 +35,7 @@ class PayloadTooLargeError(AppError):
 
 class ExternalServiceError(AppError):
     """A provider failed. The message stays generic (HTTP 502)."""
+
+
+class ServiceUnavailableError(AppError):
+    """A feature is not set up on this server (HTTP 503)."""

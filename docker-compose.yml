@@ -45,6 +45,10 @@ services:
       ANALYSIS_STAGE_SECONDS: ${ANALYSIS_STAGE_SECONDS:-1.8}
       # Empty: the demo checkout. A Mollie key: Mollie's checkout (.env.template).
       MOLLIE_API_KEY: ${MOLLIE_API_KEY:-}
+      # The AI scout: off without an OpenAI key (.env.template).
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-5.4-mini}
+      AI_TIMEOUT_SECONDS: ${AI_TIMEOUT_SECONDS:-45}
       DOCS_ENABLED: ${DOCS_ENABLED:-true}
     volumes:
       - uploads:/data/uploads

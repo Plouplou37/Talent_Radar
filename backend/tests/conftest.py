@@ -16,6 +16,8 @@ os.environ["UPLOAD_DIR"] = (_TMP / "uploads").as_posix()
 os.environ["ANALYSIS_STAGE_SECONDS"] = "0"
 os.environ["SEED_ON_START"] = "true"
 os.environ["MOLLIE_API_KEY"] = ""
+# The AI scout is off; its tests set a key and stand in for OpenAI.
+os.environ["OPENAI_API_KEY"] = ""
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402

@@ -4,8 +4,8 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_db
-from app.services import payments, recruiter
+from app.api.deps import Access, get_access, get_db
+from app.services import ai_scout, payments, recruiter
 
 router = APIRouter()
 
@@ -14,6 +14,11 @@ class CheckoutIn(BaseModel):
     plan: str = "scout_pro"
     # The address of the application in the browser: the payer comes back to it.
     return_url: str
+
+
+class AiSearchIn(BaseModel):
+    # The player wanted, in the recruiter's own words.
+    query: str = ""
 
 
 @router.get("")
@@ -57,3 +62,11 @@ def confirm_checkout(order: str, db: Session = Depends(get_db)) -> dict[str, Any
 def reset_plan(db: Session = Depends(get_db)) -> dict[str, Any]:
     """Back to the free plan, to show the demo again."""
     return recruiter.reset_plan(db)
+
+
+@router.post("/ai-search")
+def ai_search(
+    body: AiSearchIn, access: Access = Depends(get_access), db: Session = Depends(get_db)
+) -> dict[str, Any]:
+    """The AI scout: a brief in plain words, the best cards that answer it."""
+    return ai_scout.search(db, body.query, anonymous=access.anonymous)

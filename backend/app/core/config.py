@@ -42,6 +42,13 @@ class Settings(BaseSettings):
     # without one, on the demo checkout page of the application.
     mollie_api_key: SecretStr | None = None
 
+    # The AI scout (services/ai_scout.py): a recruiter describes a player in
+    # plain words, OpenAI turns it into filters and ranks the cards found.
+    # Without a key, the AI scout says it is not set up.
+    openai_api_key: SecretStr | None = None
+    openai_model: str = "gpt-5.4-mini"
+    ai_timeout_seconds: float = 45
+
     # The interface by hand (Vite) and in Docker (the proxy).
     cors_origins: list[str] = ["http://localhost:5273", "http://localhost:8090"]
 

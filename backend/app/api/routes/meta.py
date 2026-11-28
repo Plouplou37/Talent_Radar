@@ -9,7 +9,7 @@ from app.core.config import settings
 from app.core.sports import SPORTS, describe
 from app.engine.base import get_engine
 from app.models import Club, Player
-from app.services import overview, payments, recruiter
+from app.services import ai_scout, overview, payments, recruiter
 
 router = APIRouter()
 
@@ -41,6 +41,7 @@ def get_meta(db: Session = Depends(get_db)) -> dict[str, Any]:
         "plans": list(payments.PLANS.values()),
         "payments": {"provider": payments.provider()},
         "regions": list(regions),
+        "ai": {"enabled": ai_scout.enabled(), "model": settings.openai_model},
     }
 
 

@@ -17,6 +17,7 @@ from app.core.exceptions import (
     NotFoundError,
     PayloadTooLargeError,
     PaymentRequiredError,
+    ServiceUnavailableError,
 )
 from app.demo import seed
 
@@ -31,6 +32,7 @@ ERROR_STATUS = {
     ConflictError: 409,
     PayloadTooLargeError: 413,
     ExternalServiceError: 502,
+    ServiceUnavailableError: 503,
 }
 
 
