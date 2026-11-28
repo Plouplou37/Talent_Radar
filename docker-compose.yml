@@ -1,0 +1,94 @@
+# Sunstar: `docker compose up -d --build`, then http://localhost:8090 (README, "Run").
+#
+#   browser ──► proxy ──/api──► backend ──► db
+#                 └──── / ────► frontend
+#
+# Four services, reached by their name on the compose network. Only the proxy
+# publishes a port: the database and the backend cannot be reached from the
+# machine. Every setting has a default here, so no .env file is needed; a .env
+# at the root (copied from .env.template) overrides them.
+
+name: sunstar
+
+services:
+  db:
+    image: postgres:17.12-trixie
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sunstar}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sunstar}
+      POSTGRES_DB: ${POSTGRES_DB:-sunstar}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    environment:
+      # The database is the `db` service.
+      DATABASE_URL: ""
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER:-sunstar}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sunstar}
+      POSTGRES_DB: ${POSTGRES_DB:-sunstar}
+      # The demo data set, loaded when the database is empty.
+      SEED_ON_START: ${SEED_ON_START:-true}
+      # Match footage, kept in the `uploads` volume.
+      UPLOAD_DIR: /data/uploads
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-500}
+      # Seconds the analysis spends on each of its stages, for the interface to show them.
+      ANALYSIS_STAGE_SECONDS: ${ANALYSIS_STAGE_SECONDS:-1.8}
+      # Empty: the demo checkout. A Mollie key: Mollie's checkout (.env.template).
+      MOLLIE_API_KEY: ${MOLLIE_API_KEY:-}
+      DOCS_ENABLED: ${DOCS_ENABLED:-true}
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      # The first start creates the schema and loads the demo data.
+      start_period: 60s
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  proxy:
+    build: ./proxy
+    ports:
+      - "${APP_PORT:-8090}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  uploads:

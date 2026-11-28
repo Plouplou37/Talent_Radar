@@ -1,0 +1,18 @@
+# Not in the image: the local environment, the caches, the tests, the data of a
+# run by hand, and the settings (they come from the environment, never from a
+# copied file).
+.venv/
+**/__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.*
+tests/
+uploads/
+*.db
+*.db-journal
+*.sqlite*
+*.log
+Dockerfile
+.dockerignore

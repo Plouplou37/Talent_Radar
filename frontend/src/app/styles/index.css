@@ -1,0 +1,566 @@
+@import 'tailwindcss';
+
+/* ============================================================================
+   DESIGN SYSTEM CLASSES (Tailwind 4, CSS-first)
+   ----------------------------------------------------------------------------
+   `inline`: each class carries its value, a variable of the theme tokens
+   (section 1). Some class names match a token's name (`surface`…): inlined,
+   they never shadow the variables. Opacity modifiers work on all of them:
+   `bg-surface/60`.
+   The look: a dark neutral ground, one "volt" green for the actions
+   (`primary`), violet only for what the analysis engine does (`theme-ai`),
+   and the four colours of the card tiers.
+   ========================================================================== */
+
+@theme inline {
+  --color-surface: var(--color-surface);
+  --color-surface-hover: var(--color-surface-hover);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-surface-bg: var(--color-bg);
+
+  --color-content: var(--color-text);
+  --color-content-secondary: var(--color-text-secondary);
+  --color-content-muted: var(--color-text-muted);
+  --color-content-inverse: var(--color-text-inverse);
+
+  --color-theme-primary: var(--color-primary);
+  --color-theme-primary-light: var(--color-primary-light);
+  --color-theme-primary-dark: var(--color-primary-dark);
+  --color-theme-success: var(--color-success);
+  --color-theme-success-bg: var(--color-success-bg);
+  --color-theme-success-border: var(--color-success-border);
+  --color-theme-warning: var(--color-warning);
+  --color-theme-warning-bg: var(--color-warning-bg);
+  --color-theme-warning-border: var(--color-warning-border);
+  --color-theme-error: var(--color-error);
+  --color-theme-error-bg: var(--color-error-bg);
+  --color-theme-error-border: var(--color-error-border);
+  /* What the analysis engine does (its stages, its figures): violet, and
+     nothing else is. */
+  --color-theme-ai: var(--color-ai);
+  --color-theme-ai-bg: var(--color-ai-bg);
+  --color-theme-ai-border: var(--color-ai-border);
+
+  --color-border: var(--color-border);
+  --color-border-hover: var(--color-border-hover);
+
+  --color-accent-blue: var(--color-accent-blue);
+  --color-accent-green: var(--color-accent-green);
+  --color-accent-gold: var(--color-accent-gold);
+
+  --color-primary: var(--color-primary);
+  --color-primary-light: var(--color-primary-light);
+  --color-primary-dark: var(--color-primary-dark);
+
+  /* The card tiers. */
+  --color-tier-prospect: var(--tier-prospect);
+  --color-tier-contender: var(--tier-contender);
+  --color-tier-standout: var(--tier-standout);
+  --color-tier-elite: var(--tier-elite);
+}
+
+@theme {
+  /* Inter, served by the application itself (@fontsource-variable/inter,
+     imported in main.jsx): no request to a font service. */
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --animate-fade-in: fade-in 200ms ease-out;
+  --animate-scale-in: scale-in 200ms ease-out;
+  --animate-rise-in: rise-in 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+/* ============================================================================
+   2. TYPOGRAPHY
+   ========================================================================== */
+
+@utility eyebrow {
+  /* Small-caps section label */
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+@utility text-link {
+  color: var(--color-accent-blue);
+  font-weight: 500;
+  transition: color 150ms ease;
+  &:hover {
+    color: color-mix(in srgb, var(--color-accent-blue) 80%, var(--color-text));
+  }
+}
+
+/* ============================================================================
+   3. FORMS
+   ========================================================================== */
+
+@utility form-input {
+  /* Field: sits one step darker than the card it lives in */
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-hover);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+  outline: none;
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+  &:focus,
+  &:focus-visible {
+    border-color: var(--color-accent-blue);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent-blue) 18%, transparent);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@utility form-surface {
+  /* Bordered inset block, slightly darker than the parent card */
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+/* ============================================================================
+   4. NAVIGATION, OVERLAYS
+   ========================================================================== */
+
+@utility navbar-spacing {
+  padding-top: var(--navbar-spacing);
+}
+
+@utility nav-bg {
+  background-color: color-mix(in srgb, var(--color-nav) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+@utility nav-link {
+  /* A link of the bar: the active page sits on a tinted pill
+     (`data-active="true"`). */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+  cursor: pointer;
+  &:hover {
+    color: var(--color-text);
+    background-color: var(--color-surface-hover);
+  }
+  &[data-active='true'] {
+    color: var(--color-text);
+    background-color: var(--color-surface-hover);
+  }
+}
+
+@utility modal-backdrop {
+  background-color: var(--color-modal-backdrop);
+  backdrop-filter: blur(2px);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer utilities {
+  /* ============================================================================
+   1. THEME TOKENS — dark only
+   ========================================================================== */
+
+  :root,
+  [data-theme='dark'] {
+    color-scheme: dark;
+
+    /* ── Surfaces & text ── */
+    --color-bg: #0b0e13;
+    --color-surface: #131821;
+    --color-surface-hover: #1a212c;
+    --color-surface-elevated: #1a212c;
+    --color-nav: #0e1218;
+
+    --color-text: #e8ecf2;
+    --color-text-secondary: #a7b1c0;
+    --color-text-muted: #7e8a9b;
+    --color-text-inverse: #0b0e13;
+
+    /* ── Actions: one "volt" green. primary-dark is the tint of a selected item. ── */
+    --color-primary: #c8f542;
+    --color-primary-light: #dcfa7c;
+    --color-primary-dark: #222b12;
+    --color-success: #7fddb0;
+    --color-warning: #f2c66d;
+    --color-error: #f28b8b;
+
+    /* ── Muted state backgrounds (banners, badges) ── */
+    --color-success-bg: rgba(61, 170, 119, 0.16);
+    --color-success-border: rgba(127, 221, 176, 0.35);
+    --color-warning-bg: rgba(242, 198, 109, 0.14);
+    --color-warning-border: rgba(242, 198, 109, 0.35);
+    --color-error-bg: rgba(242, 139, 139, 0.14);
+    --color-error-border: rgba(242, 139, 139, 0.35);
+
+    /* ── The analysis engine ── */
+    --color-ai: #cdbbff;
+    --color-ai-bg: rgba(182, 156, 255, 0.12);
+    --color-ai-border: rgba(182, 156, 255, 0.45);
+
+    /* ── Borders ── */
+    --color-border: #222b38;
+    --color-border-hover: #364252;
+
+    /* ── Accents ── */
+    --color-accent-blue: #8ab4ff;
+    --color-accent-green: #7fddb0;
+    --color-accent-gold: #f2c66d;
+
+    /* ── Card tiers ── */
+    --tier-prospect: #c58b5b;
+    --tier-contender: #c7d0db;
+    --tier-standout: #f2c94c;
+    --tier-elite: #7ff0d0;
+    --tier-elite-2: #8ab4ff;
+    --tier-elite-3: #cdbbff;
+
+    /* ── Scrollbars, overlays ── */
+    --color-scrollbar-thumb: #2a3340;
+    --color-scrollbar-thumb-hover: #3a4656;
+    --color-modal-backdrop: rgba(0, 0, 0, 0.68);
+
+    /* ── Layout: the bar at the top, and the space the content keeps under it ── */
+    --navbar-height: 56px;
+    --navbar-spacing: calc(var(--navbar-height) + 1.5rem);
+  }
+}
+
+@layer base {
+  /* Bare `border` classes use the theme border colour. */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-scrollbar-thumb) transparent;
+  }
+
+  html {
+    background-color: var(--color-bg);
+  }
+
+  body {
+    min-height: 100vh;
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  input[type='checkbox'],
+  input[type='radio'],
+  input[type='range'] {
+    accent-color: var(--color-primary);
+  }
+
+  select.form-input {
+    appearance: none;
+    padding-right: 2rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%237e8a9b'%3E%3Cpath fill-rule='evenodd' d='M5.2 7.2a.75.75 0 011.1 0L10 11l3.7-3.8a.75.75 0 111.1 1l-4.3 4.4a.75.75 0 01-1 0L5.2 8.3a.75.75 0 010-1z' clip-rule='evenodd'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 1.1rem;
+  }
+}
+
+/* ============================================================================
+   5. THE PLAYER CARD
+   ----------------------------------------------------------------------------
+   Our own card: a rounded vertical card whose edge and glow take the colour of
+   its tier. Sizes are set by variables (`--pc-*`), the markup is the same.
+   ========================================================================== */
+
+@layer components {
+  .player-card {
+    --tier: var(--tier-prospect);
+    --tier-2: var(--tier-prospect);
+    --tier-3: var(--tier-prospect);
+    --pc-w: 232px;
+    --pc-pad: 14px;
+    --pc-overall: 3rem;
+
+    position: relative;
+    display: block;
+    width: var(--pc-w);
+    max-width: 100%;
+    border-radius: 18px;
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(
+          165deg,
+          color-mix(in srgb, var(--tier) 18%, #131821) 0%,
+          #131821 46%,
+          #0e1218 100%
+        )
+        padding-box,
+      linear-gradient(
+          150deg,
+          var(--tier) 0%,
+          color-mix(in srgb, var(--tier-2) 40%, transparent) 42%,
+          color-mix(in srgb, var(--tier-3) 22%, transparent) 100%
+        )
+        border-box;
+    overflow: hidden;
+    isolation: isolate;
+    color: var(--color-text);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 14px 30px -22px rgba(0, 0, 0, 0.9);
+    transition:
+      transform 220ms ease-out,
+      box-shadow 220ms ease-out;
+  }
+
+  .player-card--sm {
+    --pc-w: 168px;
+    --pc-pad: 10px;
+    --pc-overall: 2.125rem;
+    border-radius: 14px;
+  }
+
+  .player-card--lg {
+    --pc-w: 300px;
+    --pc-pad: 20px;
+    --pc-overall: 3.75rem;
+    border-radius: 22px;
+  }
+
+  .player-card--contender {
+    --tier: var(--tier-contender);
+    --tier-2: var(--tier-contender);
+    --tier-3: var(--tier-contender);
+  }
+
+  .player-card--standout {
+    --tier: var(--tier-standout);
+    --tier-2: var(--tier-standout);
+    --tier-3: var(--tier-standout);
+  }
+
+  .player-card--elite {
+    --tier: var(--tier-elite);
+    --tier-2: var(--tier-elite-2);
+    --tier-3: var(--tier-elite-3);
+    background:
+      linear-gradient(
+          165deg,
+          color-mix(in srgb, var(--tier-2) 20%, #131821) 0%,
+          #131821 46%,
+          #0e1218 100%
+        )
+        padding-box,
+      linear-gradient(150deg, var(--tier) 0%, var(--tier-2) 50%, var(--tier-3) 100%) border-box;
+  }
+
+  .player-card--unrated {
+    --tier: var(--color-border-hover);
+    --tier-2: var(--color-border-hover);
+    --tier-3: var(--color-border-hover);
+  }
+
+  /* A glow in the corner, in the colour of the tier. */
+  .player-card::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -35%;
+    width: 85%;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--tier-2) 26%, transparent) 0%,
+      transparent 68%
+    );
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* The sheen that crosses the card on hover. */
+  .player-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 36%,
+      rgba(255, 255, 255, 0.11) 48%,
+      rgba(255, 255, 255, 0.02) 56%,
+      transparent 66%
+    );
+    transform: translateX(-120%);
+    transition: transform 750ms ease-out;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .player-card:hover::after {
+    transform: translateX(120%);
+  }
+
+  /* A card that leads somewhere (a link covers it) lifts on hover. */
+  .player-card--link:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 22px 44px -26px color-mix(in srgb, var(--tier) 75%, transparent);
+  }
+
+  .player-card__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: var(--pc-pad);
+    z-index: 1;
+  }
+
+  .player-card__overall {
+    font-size: var(--pc-overall);
+    font-weight: 800;
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+    color: var(--tier);
+  }
+
+  .player-card--elite .player-card__overall {
+    background: linear-gradient(135deg, var(--tier) 0%, var(--tier-2) 55%, var(--tier-3) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .player-card__rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--tier) 45%, transparent),
+      transparent
+    );
+  }
+
+  .player-card__abbr {
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+  }
+
+  .player-card__value {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text);
+  }
+
+  /* Tier colours for the small pieces that follow a card (badges, dots). */
+  .tier-text-prospect {
+    color: var(--tier-prospect);
+  }
+  .tier-text-contender {
+    color: var(--tier-contender);
+  }
+  .tier-text-standout {
+    color: var(--tier-standout);
+  }
+  .tier-text-elite {
+    background: linear-gradient(
+      135deg,
+      var(--tier-elite) 0%,
+      var(--tier-elite-2) 55%,
+      var(--tier-elite-3) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* The hero of the home page: a faint field of light behind the card. */
+  .hero-glow {
+    background:
+      radial-gradient(
+        60% 70% at 78% 40%,
+        color-mix(in srgb, var(--color-primary) 13%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        45% 60% at 12% 0%,
+        color-mix(in srgb, var(--color-accent-blue) 10%, transparent),
+        transparent 70%
+      ),
+      var(--color-surface);
+  }
+}
+
+/* ============================================================================
+   6. ACCESSIBILITY — the system's settings, honoured
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

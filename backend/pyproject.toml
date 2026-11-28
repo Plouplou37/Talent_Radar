@@ -1,0 +1,54 @@
+[project]
+name = "sunstar"
+version = "0.1.0"
+description = "Sunstar: player cards for amateur sport, built from match footage (hackathon proof of concept)"
+requires-python = ">=3.12"
+
+dependencies = [
+    # Web framework
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    # Database: PostgreSQL through psycopg 3 in Docker, SQLite by hand; models are SQLModel.
+    "sqlalchemy>=2.0.23,<2.1",
+    "sqlmodel>=0.0.24",
+    "psycopg[binary]>=3.2",
+    # Uploads (FastAPI form and file parsing)
+    "python-multipart>=0.0.20",
+    # Validation and configuration (pydantic-settings reads backend/.env)
+    "pydantic>=2.7,<3",
+    "pydantic-settings>=2.6,<3",
+    # Calls to the payment provider (services/payments.py), and FastAPI's TestClient
+    "httpx>=0.27",
+    # Command line (app/cli.py)
+    "typer>=0.12",
+]
+
+# Installed by `uv sync`, left out of the Docker image by `uv sync --no-dev`.
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[tool.uv]
+# An application, not a library: nothing to build or install besides the dependencies.
+package = false
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "C4", "UP"]
+ignore = [
+    "E501",  # line length: left to the formatter
+    "B008",  # Depends(...) in argument defaults is how FastAPI declares dependencies
+    "E712",  # `column == True` builds a SQLAlchemy filter
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.pytest.ini_options]
+addopts = "-ra -q"
+testpaths = ["tests"]

@@ -1,0 +1,195 @@
+/* The analysis in progress: a scan sweeping the footage, and the stage being
+   run. Violet is the engine's colour (theme tokens, app/styles/index.css).
+   An effect that says "being read", never a result: nothing here is drawn
+   over a player. */
+
+.scan-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  border: 1px solid var(--color-ai-border, rgba(182, 156, 255, 0.45));
+  background: #000;
+}
+
+.scan-frame > .scan-frame__content,
+.scan-frame > .scan-frame__content > video,
+.scan-frame > .scan-frame__content > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scan-frame > .scan-frame__content > video {
+  object-fit: cover;
+}
+
+.scan-frame__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-ai, #cdbbff) 14%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-ai, #cdbbff) 14%, transparent) 1px,
+      transparent 1px
+    );
+  background-size:
+    10% 100%,
+    100% 16.666%;
+}
+
+.scan-frame__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 26%;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--color-ai, #cdbbff) 20%, transparent) 80%,
+    color-mix(in srgb, var(--color-ai, #cdbbff) 45%, transparent)
+  );
+  border-bottom: 2px solid var(--color-ai, #cdbbff);
+  box-shadow: 0 6px 22px 0 color-mix(in srgb, var(--color-ai, #cdbbff) 45%, transparent);
+  transform: translateY(-100%);
+  animation: scan-sweep 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+/* The band is 26% of the frame: 385% of its own height takes it past the bottom. */
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(390%);
+  }
+}
+
+.scan-frame__corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  border: 0 solid var(--color-ai, #cdbbff);
+}
+
+.scan-frame__corner--tl {
+  top: 10px;
+  left: 10px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+  border-top-left-radius: 4px;
+}
+
+.scan-frame__corner--tr {
+  top: 10px;
+  right: 10px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+  border-top-right-radius: 4px;
+}
+
+.scan-frame__corner--bl {
+  bottom: 10px;
+  left: 10px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+  border-bottom-left-radius: 4px;
+}
+
+.scan-frame__corner--br {
+  bottom: 10px;
+  right: 10px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+  border-bottom-right-radius: 4px;
+}
+
+.scan-frame__label {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ai, #cdbbff);
+  background: color-mix(in srgb, var(--color-bg, #0b0e13) 78%, transparent);
+  border: 1px solid var(--color-ai-border, rgba(182, 156, 255, 0.45));
+}
+
+.scan-frame__label::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-ai, #cdbbff);
+  animation: stage-blink 1.2s ease-in-out infinite;
+}
+
+/* The stage being run: a soft ring breathing around its marker. */
+.stage-marker--running {
+  animation: stage-pulse 1.6s ease-out infinite;
+}
+
+@keyframes stage-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ai, #cdbbff) 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+@keyframes stage-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* A stage that has just finished: its result slides in. */
+.stage-detail {
+  animation: stage-detail-in 320ms ease-out;
+}
+
+@keyframes stage-detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-frame__line,
+  .scan-frame__label::before,
+  .stage-marker--running,
+  .stage-detail {
+    animation: none;
+  }
+
+  .scan-frame__line {
+    transform: translateY(140%);
+  }
+}

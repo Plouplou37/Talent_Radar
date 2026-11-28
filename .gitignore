@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.coverage
+coverage.xml
+htmlcov/
+
+# Node
+node_modules/
+dist/
+coverage/
+.eslintcache
+*.log
+
+# Configuration: only the template is versioned
+.env
+.env.*
+!.env.template
+
+# Data: the footage sent, and the SQLite database of a run by hand
+backend/uploads/
+*.db
+*.db-journal
+*.sqlite*
+
+# Local tooling
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local Docker overrides
+docker-compose.override.yml

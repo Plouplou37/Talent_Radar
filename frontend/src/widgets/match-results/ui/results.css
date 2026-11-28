@@ -1,0 +1,173 @@
+/* The results of a match: the rail of events under the footage, and the dots
+   on the field map. Colours are the theme tokens (app/styles/index.css). */
+
+/* --- The rail under the footage: one tick per event ------------------------ */
+
+.event-rail {
+  position: relative;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border, #222b38);
+  background: var(--color-bg, #0b0e13);
+}
+
+.event-rail__playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--color-text, #e8ecf2);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.event-tick {
+  position: absolute;
+  bottom: 0;
+  width: 3px;
+  height: 42%;
+  padding: 0;
+  border: 0;
+  border-radius: 2px 2px 0 0;
+  transform: translateX(-50%);
+  background: var(--color-text-muted, #7e8a9b);
+  opacity: 0.65;
+  cursor: pointer;
+  transition:
+    height 120ms ease,
+    opacity 120ms ease;
+}
+
+/* A wider target than the tick itself. */
+.event-tick::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  bottom: 0;
+  left: -3px;
+  right: -3px;
+}
+
+.event-tick:hover,
+.event-tick:focus-visible {
+  height: 70%;
+  opacity: 1;
+  outline: none;
+}
+
+.event-tick--highlight {
+  height: 74%;
+  background: var(--color-primary, #c8f542);
+  opacity: 0.95;
+}
+
+.event-tick--highlight:hover,
+.event-tick--highlight:focus-visible {
+  height: 90%;
+}
+
+.event-tick--selected,
+.event-tick--selected:hover {
+  width: 4px;
+  height: 100%;
+  opacity: 1;
+  z-index: 1;
+  box-shadow: 0 0 10px 1px color-mix(in srgb, var(--color-primary, #c8f542) 70%, transparent);
+}
+
+/* --- The field map ---------------------------------------------------------- */
+
+.field-map {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--color-border, #222b38);
+  background: var(--color-bg, #0b0e13);
+}
+
+.field-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.field-dot {
+  cursor: pointer;
+}
+
+.field-dot__mark {
+  fill: var(--color-text-secondary, #a7b1c0);
+  fill-opacity: 0.55;
+  transition:
+    fill-opacity 120ms ease,
+    r 120ms ease;
+}
+
+.field-dot--highlight .field-dot__mark {
+  fill: var(--color-primary, #c8f542);
+  fill-opacity: 0.95;
+}
+
+.field-dot:hover .field-dot__mark {
+  fill-opacity: 1;
+}
+
+.field-dot__ring {
+  fill: none;
+  stroke: var(--color-primary, #c8f542);
+  stroke-width: 0.45;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: field-ring 1.4s ease-out infinite;
+}
+
+@keyframes field-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.field-tooltip {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, calc(-100% - 10px));
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  pointer-events: none;
+  color: var(--color-text, #e8ecf2);
+  background: var(--color-surface-elevated, #1a212c);
+  border: 1px solid var(--color-border-hover, #364252);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* --- The cards of a match: each one arrives after the other ----------------- */
+
+.card-reveal {
+  animation: card-reveal 480ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field-dot__ring,
+  .card-reveal {
+    animation: none;
+  }
+}
