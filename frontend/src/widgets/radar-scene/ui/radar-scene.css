@@ -1,0 +1,20 @@
+/* The radar behind the hero card: never in the way, faded at its edges. */
+.radar-scene {
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 52%, transparent 92%);
+  mask-image: radial-gradient(closest-side, #000 52%, transparent 92%);
+}
+
+.radar-scene__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.radar-scene__canvas.is-ready {
+  opacity: 1;
+}

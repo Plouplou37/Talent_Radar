@@ -29,6 +29,7 @@ import {
   sectionHeader,
 } from '@/shared/ui';
 import { PartnersSection } from '@/widgets/partners';
+import { RadarScene } from '@/widgets/radar-scene';
 
 const Counter = ({ value }) => formatNumber(useCountUp(value ?? 0, { from: 0, duration: 1100 }));
 
@@ -93,7 +94,7 @@ const Home = () => {
   return (
     <div className={pageLayout.container}>
       {/* Hero: the pitch, and a card */}
-      <section className="hero-glow relative overflow-hidden rounded-2xl border border-border px-6 py-10 sm:px-10 lg:py-12">
+      <section className="hero-glow relative isolate overflow-hidden rounded-2xl border border-border px-6 py-10 sm:px-10 lg:py-12">
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
           <div className="max-w-2xl">
             <p className="eyebrow">Amateur sport, measured</p>
@@ -139,7 +140,9 @@ const Home = () => {
             </div>
           </div>
 
-          <div className="flex flex-col items-center gap-3 lg:pr-4">
+          <div className="relative flex flex-col items-center gap-3 lg:pr-4">
+            {/* The talent radar, behind the card */}
+            <RadarScene className="absolute left-1/2 top-[47%] -z-10 hidden h-[700px] w-[900px] -translate-x-[54%] -translate-y-1/2 sm:block" />
             {featured ? (
               <div key={featured.id} className="animate-rise-in">
                 <PlayerCard player={featured} size="lg" animateFrom={50} />
