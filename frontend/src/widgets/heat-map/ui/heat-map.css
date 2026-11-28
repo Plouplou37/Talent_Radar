@@ -1,0 +1,168 @@
+/* A heat map: the field, the density over it, the lines over the density.
+   Dark theme only. Label sizes are fixed in px: they stay readable whatever
+   the width of the map. */
+
+.heat-map {
+  width: 100%;
+  margin: 0;
+}
+
+.heat-map__label {
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted, #7e8a9b);
+}
+
+.heat-map__field {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 100 / 64;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--color-border, #222b38);
+  background: #0a0d12;
+  isolation: isolate;
+}
+
+.heat-map__field > svg,
+.heat-map__field > canvas {
+  position: absolute;
+  display: block;
+}
+
+.heat-map__field > svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.heat-map__heat {
+  image-rendering: auto;
+}
+
+/* The same density, blurred and lightened over the field: the glow. */
+.heat-map__glow {
+  filter: blur(10px) saturate(1.2);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+}
+
+.heat-map__field--empty > svg {
+  opacity: 0.55;
+}
+
+.heat-map__empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heat-map__empty > span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-hover, #364252);
+  background: var(--color-surface, #131821);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary, #a7b1c0);
+}
+
+.heat-map__footer {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-text-muted, #7e8a9b);
+}
+
+.heat-map__attack {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--color-text-secondary, #a7b1c0);
+}
+
+.heat-map__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.heat-map__ramp {
+  display: inline-block;
+  width: 72px;
+  height: 6px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(232, 236, 242, 0.08);
+}
+
+.heat-map__caption {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-text-muted, #7e8a9b);
+}
+
+/* The selector of the profile section: Season, then each match. */
+.heat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border, #222b38);
+  background: var(--color-bg, #0b0e13);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-text-secondary, #a7b1c0);
+  transition:
+    color 120ms ease,
+    border-color 120ms ease,
+    background-color 120ms ease;
+}
+
+.heat-chip:hover {
+  color: var(--color-text, #e8ecf2);
+  border-color: var(--color-border-hover, #364252);
+}
+
+.heat-chip[aria-pressed='true'] {
+  color: var(--color-text, #e8ecf2);
+  border-color: color-mix(in srgb, var(--color-primary, #c8f542) 55%, transparent);
+  background: color-mix(in srgb, var(--color-primary, #c8f542) 10%, transparent);
+}
+
+.heat-chip:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-primary, #c8f542) 70%, transparent);
+  outline-offset: 2px;
+}
+
+/* The split of the time: three bars along the length, three across. */
+.heat-split__bar {
+  display: flex;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-surface-hover, #1a212c);
+}
+
+.heat-split__bar > span {
+  display: block;
+  height: 100%;
+}
+
+.heat-split__bar > span + span {
+  border-left: 2px solid var(--color-surface, #131821);
+}

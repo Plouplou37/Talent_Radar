@@ -16,7 +16,6 @@ import { PlayersTable } from './PlayersTable';
 export const MatchResults = ({ detail, sport, videoUrl, initialT = null }) => {
   const { match, players, events } = detail;
   const [tab, setTab] = useState(initialT === null ? 'cards' : 'events');
-
   const tabs = [
     { key: 'cards', label: 'Cards', count: players.length },
     { key: 'events', label: 'Events', count: events.length },
@@ -28,7 +27,13 @@ export const MatchResults = ({ detail, sport, videoUrl, initialT = null }) => {
       <Tabs tabs={tabs} value={tab} onChange={setTab} />
       {tab === 'cards' && <CardsGrid rows={players} sport={sport} />}
       {tab === 'events' && (
-        <EventsPanel match={match} events={events} videoUrl={videoUrl} initialT={initialT} />
+        <EventsPanel
+          match={match}
+          events={events}
+          players={players}
+          videoUrl={videoUrl}
+          initialT={initialT}
+        />
       )}
       {tab === 'players' && <PlayersTable rows={players} sport={sport} club={match.club} />}
     </div>

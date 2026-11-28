@@ -49,4 +49,4 @@ def get_meta(db: Session = Depends(get_db)) -> dict[str, Any]:
 def get_overview(
     access: Access = Depends(get_access), db: Session = Depends(get_db)
 ) -> dict[str, Any]:
-    return overview.get_overview(db, anonymous=access.anonymous)
+    return overview.get_overview(db, anonymous=access.anonymous, access=access)

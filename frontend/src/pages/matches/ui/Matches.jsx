@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { matchesApi } from '@/entities/match';
 import { useViewer } from '@/entities/viewer';
 import { unwrap } from '@/features/match-upload';
+import { LockedPanel, lockOf } from '@/features/upgrade';
 import { errorMessage } from '@/shared/api';
 import { useAsync } from '@/shared/lib';
 import { Button, EmptyState, PageHeader, PageLoader, pageLayout } from '@/shared/ui';
@@ -40,6 +41,25 @@ export const Matches = () => {
       actions={upload || undefined}
     />
   );
+
+  const lock = lockOf(error);
+  if (lock) {
+    return (
+      <div className={pageLayout.container}>
+        {header}
+        <LockedPanel
+          kind={lock}
+          text={
+            lock === 'upgrade'
+              ? 'Match pages name the players and their club. Scout Pro opens every analysed match, with its footage and highlights.'
+              : undefined
+          }
+          backTo={clubId ? `/clubs/${clubId}` : undefined}
+          backLabel="Go to your club"
+        />
+      </div>
+    );
+  }
 
   if (error) {
     return (

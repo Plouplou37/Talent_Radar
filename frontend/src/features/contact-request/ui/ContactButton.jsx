@@ -1,4 +1,4 @@
-import { EnvelopeIcon } from '@heroicons/react/24/outline';
+import { EnvelopeIcon, LockClosedIcon } from '@heroicons/react/24/outline';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { Link } from 'react-router-dom';
@@ -83,9 +83,18 @@ export const ContactButton = ({ player, contact, onChange }) => {
 
   return (
     <>
-      <Button icon={EnvelopeIcon} onClick={start}>
-        Request contact
-      </Button>
+      {isPro ? (
+        <Button icon={EnvelopeIcon} onClick={start}>
+          Request contact
+        </Button>
+      ) : (
+        <Button icon={LockClosedIcon} onClick={start} title="Part of Scout Pro">
+          Request contact
+          <span className="rounded bg-content-inverse/15 px-1.5 py-0.5 text-[10px] leading-none font-semibold tracking-wide uppercase">
+            Scout Pro
+          </span>
+        </Button>
+      )}
 
       <Modal
         open={open}

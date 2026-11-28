@@ -37,9 +37,9 @@ PLANS: dict[str, dict[str, Any]] = {
         "tagline": "See who is behind the card, and get in touch",
         "features": [
             "Names, clubs and full match history revealed",
-            "Contact requests: the player accepts or declines",
             "Highlights, straight to the moment in the footage",
-            "Unlimited shortlist and side-by-side comparison",
+            "Contact requests: the player accepts or declines",
+            "AI scout results with names and clubs",
         ],
     }
 }

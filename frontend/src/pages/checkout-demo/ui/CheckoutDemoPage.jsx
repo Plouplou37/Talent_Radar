@@ -1,14 +1,14 @@
-import { LockClosedIcon } from '@heroicons/react/24/outline';
+import { InformationCircleIcon, LockClosedIcon } from '@heroicons/react/24/outline';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { recruiterApi } from '@/entities/recruiter';
 import { useViewer } from '@/entities/viewer';
-import { formatPrice } from '@/features/upgrade';
+import { checkoutFrom, formatPrice } from '@/features/upgrade';
 import { errorMessage } from '@/shared/api';
-import { BRAND } from '@/shared/config';
+import { BRAND, partnerOf } from '@/shared/config';
 import { useAsync } from '@/shared/lib';
-import { Button, LoadingSpinner } from '@/shared/ui';
+import { Button, LoadingSpinner, PartnerMark } from '@/shared/ui';
 
 const returnPath = order => `/checkout/return?order=${encodeURIComponent(order)}`;
 
@@ -36,6 +36,9 @@ const CheckoutDemoPage = () => {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const order = params.get('order') || '';
+  // Where the payer was before the checkout: Cancel goes back there.
+  const fromParam = params.get('from') || '';
+  const from = fromParam.startsWith('/') && !fromParam.startsWith('//') ? fromParam : '';
   const { personas } = useViewer();
   const [paying, setPaying] = useState(false);
 
@@ -56,6 +59,7 @@ const CheckoutDemoPage = () => {
   };
 
   const toPricing = () => navigate('/pricing');
+  const cancel = () => navigate(checkoutFrom(from || '/pricing'));
   const amount = data
     ? formatPrice(data.package?.amount, data.package?.currency, { cents: true })
     : '';
@@ -127,9 +131,13 @@ const CheckoutDemoPage = () => {
           <Button className="w-full" size="lg" icon={LockClosedIcon} loading={paying} onClick={pay}>
             Pay {amount}
           </Button>
-          <Button variant="ghost" className="w-full" disabled={paying} onClick={toPricing}>
+          <Button variant="ghost" className="w-full" disabled={paying} onClick={cancel}>
             Cancel
           </Button>
+          <div className="flex items-center justify-center gap-1.5 pt-2 text-xs text-content-muted">
+            <span>Payments by</span>
+            <PartnerMark partner={partnerOf('mollie')} size="sm" />
+          </div>
         </div>
       </>
     );
@@ -141,10 +149,16 @@ const CheckoutDemoPage = () => {
         <img src={BRAND.logo} alt={BRAND.name} className="mx-auto h-20 w-auto" />
         <div
           role="note"
-          className="rounded-lg border border-theme-warning-border bg-theme-warning-bg px-4 py-3 text-sm text-theme-warning"
+          className="flex gap-2.5 rounded-lg border border-accent-blue/35 bg-accent-blue/10 px-4 py-3 text-sm text-content-secondary"
         >
-          <span className="font-semibold">Demo checkout</span> — no money is taken. With a Mollie
-          key, this step is Mollie&apos;s own payment page.
+          <InformationCircleIcon
+            className="mt-0.5 h-4 w-4 shrink-0 text-accent-blue"
+            aria-hidden="true"
+          />
+          <p>
+            <span className="font-semibold text-content">Demo checkout</span>: no money is taken.
+            With a Mollie key, this step is Mollie&apos;s own payment page.
+          </p>
         </div>
         <div className="rounded-xl border border-border bg-surface">{content}</div>
       </div>

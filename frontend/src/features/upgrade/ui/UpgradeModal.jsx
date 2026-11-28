@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import toast from 'react-hot-toast';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useMeta } from '@/entities/meta';
 import { recruiterApi, useRecruiter } from '@/entities/recruiter';
 import { errorMessage } from '@/shared/api';
-import { Button, LoadingSpinner, Modal } from '@/shared/ui';
+import { partnerOf } from '@/shared/config';
+import { Button, LoadingSpinner, Modal, PartnerMark } from '@/shared/ui';
+import { rememberCheckoutFrom } from '../lib/checkoutFrom';
 import { FREE_FEATURES } from '../lib/plans';
 import { formatPrice } from '../lib/price';
 import { FeatureList } from './FeatureList';
@@ -17,6 +19,7 @@ import { FeatureList } from './FeatureList';
  */
 export const UpgradeModal = ({ open, onClose }) => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { meta } = useMeta();
   const { isPro } = useRecruiter();
   const [starting, setStarting] = useState(false);
@@ -27,6 +30,9 @@ export const UpgradeModal = ({ open, onClose }) => {
   const startCheckout = async () => {
     if (!plan || starting) return;
     setStarting(true);
+    // The page to come back to once paid: kept across the provider's redirect.
+    const from = `${location.pathname}${location.search}`;
+    rememberCheckoutFrom(from);
     try {
       const checkout = await recruiterApi.checkout(plan.key, window.location.origin);
       const url = checkout?.checkout_url || '';
@@ -37,7 +43,7 @@ export const UpgradeModal = ({ open, onClose }) => {
       }
       setStarting(false);
       onClose?.();
-      navigate(url);
+      navigate(`${url}${url.includes('?') ? '&' : '?'}from=${encodeURIComponent(from)}`);
     } catch (error) {
       setStarting(false);
       toast.error(errorMessage(error, 'The checkout could not be opened.'));
@@ -94,9 +100,13 @@ export const UpgradeModal = ({ open, onClose }) => {
           <Button className="w-full" size="lg" loading={starting} onClick={startCheckout}>
             Continue to payment
           </Button>
-          <p className="mt-2 text-center text-xs text-content-muted">
+          <div className="mt-3 flex items-center justify-center gap-1.5 text-xs text-content-muted">
+            <span>Payments by</span>
+            <PartnerMark partner={partnerOf('mollie')} size="sm" />
+          </div>
+          <p className="mt-1 text-center text-xs text-content-muted">
             {provider === 'mollie'
-              ? 'Secure payment by Mollie.'
+              ? "You pay on Mollie's secure checkout, then come back here."
               : 'Demo checkout: no money is taken.'}
           </p>
         </div>

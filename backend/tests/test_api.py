@@ -8,19 +8,44 @@ import re
 from datetime import date
 
 from fastapi.testclient import TestClient
+from sqlmodel import col, select
 
 from app.core.config import settings
+from app.core.database import SessionLocal
+from app.models import Player
 
-# The player and the club of the demo: the first of the data set.
+# The player and the club of the demo: the first of the data set. They are
+# also the personas of the `player` and `club` viewers (the default viewer).
 RAYAN = 1
 CLUB = 1
 CODE = re.compile(r"^[A-Z]{2}-\d{4}$")
 
 
-def _hidden_player(client: TestClient) -> dict:
-    """A player who does not show his profile to recruiters (club 2 has one)."""
-    squad = client.get("/api/clubs/2").json()["squad"]
-    return next(player for player in squad if not player["visible"])
+def _hidden_player() -> dict:
+    """A player who does not show his profile to recruiters (club 2 has one),
+    read in the database: no viewer of the demo reads club 2's whole squad."""
+    with SessionLocal() as db:
+        player_id = db.scalar(
+            select(Player.id)
+            .where(Player.club_id == 2, col(Player.visible) == False)  # noqa: E712
+            .order_by(Player.id)
+        )
+    assert player_id is not None
+    return {"id": player_id}
+
+
+def _buy_scout_pro(client: TestClient) -> None:
+    """The recruiter on Scout Pro, through the demo checkout (as `pro_plan`)."""
+    client.post("/api/recruiter/plan/reset")
+    order = client.post(
+        "/api/recruiter/checkout", json={"plan": "scout_pro", "return_url": "http://localhost:5273"}
+    ).json()["order"]
+    assert client.post(f"/api/recruiter/checkout/{order}/pay").json()["plan"] == "pro"
+
+
+def _named_iff_own_club(players: list[dict]) -> bool:
+    """A club viewer reads its own club's players named, every other anonymous."""
+    return all(p["anonymous"] is (p["club"]["id"] != CLUB) for p in players)
 
 
 def test_health_and_meta(client: TestClient) -> None:
@@ -61,10 +86,13 @@ def test_overview(client: TestClient, free_plan: None) -> None:
     assert len(overview["recent_matches"]) == 5
     assert all(match["status"] == "analysed" for match in overview["recent_matches"])
     assert all(match["events"] > 0 for match in overview["recent_matches"])
-    assert not overview["top"][0]["anonymous"]
+    # The club viewer (the default): its own matches, its own players named.
+    assert all(match["club"]["id"] == CLUB for match in overview["recent_matches"])
+    assert _named_iff_own_club(overview["top"] + overview["rising"])
 
     as_recruiter = client.get("/api/overview", params={"viewer": "recruiter"}).json()
     assert all(player["anonymous"] for player in as_recruiter["top"] + as_recruiter["rising"])
+    assert as_recruiter["recent_matches"] == []
     assert as_recruiter["counts"] == overview["counts"]
 
 
@@ -86,9 +114,17 @@ def test_demo_ratings_tell_the_story(client: TestClient) -> None:
 
 
 def test_players_named_and_anonymous(client: TestClient, free_plan: None) -> None:
-    named = client.get("/api/players", params={"limit": 300}).json()
     anonymous = client.get("/api/players", params={"limit": 300, "viewer": "recruiter"}).json()
+    as_club = client.get("/api/players", params={"limit": 300}).json()
+    _buy_scout_pro(client)
+    named = client.get("/api/players", params={"limit": 300, "viewer": "recruiter"}).json()
+    client.post("/api/recruiter/plan/reset")
+    # The same cards, in the same order, whoever reads them.
     assert [p["id"] for p in named] == [p["id"] for p in anonymous]
+    assert [p["id"] for p in as_club] == [p["id"] for p in named]
+    assert not any(p["anonymous"] for p in named)
+    assert all(p["anonymous"] for p in anonymous)
+    assert _named_iff_own_club(as_club)
     assert [p["code"] for p in named] == [p["code"] for p in anonymous]
     assert len({p["code"] for p in named}) == len(named)
 
@@ -117,7 +153,8 @@ def test_players_named_and_anonymous(client: TestClient, free_plan: None) -> Non
     assert masked["card"] == first["card"]
     assert masked["age"] == first["age"] and masked["position"] == first["position"]
 
-    # A search by name finds the player, but never behind an anonymous card.
+    # A search by name finds the player, but never behind an anonymous card:
+    # his own club finds him, a free recruiter does not.
     found = client.get("/api/players", params={"q": "rayan"}).json()
     assert [p["full_name"] for p in found] == ["Rayan Morel"]
     assert client.get("/api/players", params={"q": "rayan", "viewer": "recruiter"}).json() == []
@@ -148,22 +185,35 @@ def test_player_filters(client: TestClient) -> None:
 
 
 def test_hidden_profiles_are_not_for_recruiters(client: TestClient, free_plan: None) -> None:
-    hidden = _hidden_player(client)
+    hidden = _hidden_player()
     listed = client.get("/api/players", params={"limit": 300}).json()
     assert hidden["id"] not in [p["id"] for p in listed]
-    # The club reads its whole squad.
-    own = client.get("/api/players", params={"club_id": 2, "limit": 300}).json()
-    assert hidden["id"] in [p["id"] for p in own]
+    # Club 2's hidden player is for club 2 only: not for another club (the
+    # club viewer is club 1), even asking for club 2's players.
+    other_club = client.get("/api/players", params={"club_id": 2, "limit": 300}).json()
+    assert other_club and hidden["id"] not in [p["id"] for p in other_club]
+    assert client.get(f"/api/players/{hidden['id']}").status_code == 404
     as_recruiter = client.get(
         "/api/players", params={"club_id": 2, "limit": 300, "viewer": "recruiter"}
     ).json()
     assert hidden["id"] not in [p["id"] for p in as_recruiter]
 
-    assert client.get(f"/api/players/{hidden['id']}").status_code == 200
     denied = client.get(f"/api/players/{hidden['id']}", params={"viewer": "recruiter"})
     assert denied.status_code == 404
     assert client.put(f"/api/recruiter/shortlist/{hidden['id']}").status_code == 404
     assert client.get("/api/players/99999").status_code == 404
+
+    # Scout Pro names the players; it does not show a profile its player hides.
+    _buy_scout_pro(client)
+    try:
+        pro = client.get(
+            "/api/players", params={"club_id": 2, "limit": 300, "viewer": "recruiter"}
+        ).json()
+        assert pro and hidden["id"] not in [p["id"] for p in pro]
+        denied = client.get(f"/api/players/{hidden['id']}", params={"viewer": "recruiter"})
+        assert denied.status_code == 404
+    finally:
+        client.post("/api/recruiter/plan/reset")
 
 
 def test_visibility_is_the_players_choice(client: TestClient) -> None:
@@ -177,21 +227,23 @@ def test_visibility_is_the_players_choice(client: TestClient) -> None:
 
 
 def test_profile_locked_then_unlocked_by_the_package(client: TestClient, free_plan: None) -> None:
+    # His own club (the default viewer) reads him in full.
     own = client.get(f"/api/players/{RAYAN}").json()
-    assert own["locked"] is False
+    assert own["locked"] is False and own["lock"] is None
     assert "contact" not in own
-    assert own["highlights"]
+    assert own["matches"] and own["highlights"]
     assert own["rank"]["position"] >= 1
     assert own["season"]["matches"] == 5
     assert own["season"]["totals"]["goals"] >= 1
 
     locked = client.get(f"/api/players/{RAYAN}", params={"viewer": "recruiter"}).json()
-    assert locked["locked"] is True
+    assert locked["locked"] is True and locked["lock"] == "scout_pro"
     assert locked["player"]["anonymous"] is True
     assert locked["player"]["full_name"].startswith("Prospect ")
     assert locked["highlights"] == []
     assert locked["contact"] is None
-    assert {m["opponent"] for m in locked["matches"]} == {"Opponent hidden"}
+    # No match log behind a lock: the opponents would name the club.
+    assert locked["matches"] == []
     assert {h["opponent"] for h in locked["history"]} == {"Opponent hidden"}
     # The figures are there: this is what makes a recruiter want the name.
     assert [h["overall"] for h in locked["history"]] == [h["overall"] for h in own["history"]]
@@ -222,12 +274,14 @@ def test_profile_locked_then_unlocked_by_the_package(client: TestClient, free_pl
     assert client.get("/api/recruiter").json()["plan"] == "pro"
 
     unlocked = client.get(f"/api/players/{RAYAN}", params={"viewer": "recruiter"}).json()
-    assert unlocked["locked"] is False
+    assert unlocked["locked"] is False and unlocked["lock"] is None
     assert unlocked["player"]["anonymous"] is False
     assert unlocked["player"]["full_name"] == "Rayan Morel"
     assert unlocked["player"]["club"]["name"] == "FC Rive Dorée"
     assert unlocked["highlights"]
+    assert unlocked["matches"]
     assert "Opponent hidden" not in {m["opponent"] for m in unlocked["matches"]}
+    assert "Opponent hidden" not in {h["opponent"] for h in unlocked["history"]}
     assert unlocked["contact"] is None
     listed = client.get("/api/players", params={"viewer": "recruiter", "limit": 5}).json()
     assert not any(p["anonymous"] for p in listed)
@@ -240,19 +294,32 @@ def test_profile_locked_then_unlocked_by_the_package(client: TestClient, free_pl
 def test_shortlist(client: TestClient, free_plan: None) -> None:
     account = client.get("/api/recruiter").json()
     assert account["plan"] == "free"
-    assert len(account["shortlist"]) == 2
+    # The demo shortlists two players, Rayan among them.
+    seeded = account["shortlist"]
+    assert len(seeded) == 2 and RAYAN in seeded
+    # Twice is once: Rayan is already there.
+    assert client.put(f"/api/recruiter/shortlist/{RAYAN}").json()["shortlist"] == seeded
 
-    added = client.put(f"/api/recruiter/shortlist/{RAYAN}").json()
-    assert RAYAN in added["shortlist"]
-    # Twice is once.
-    assert client.put(f"/api/recruiter/shortlist/{RAYAN}").json()["shortlist"] == added["shortlist"]
+    newcomer = next(
+        p["id"]
+        for p in client.get("/api/players", params={"viewer": "recruiter"}).json()
+        if p["id"] not in seeded
+    )
+    added = client.put(f"/api/recruiter/shortlist/{newcomer}").json()
+    assert newcomer in added["shortlist"] and len(added["shortlist"]) == 3
+    assert (
+        client.put(f"/api/recruiter/shortlist/{newcomer}").json()["shortlist"]
+        == (added["shortlist"])
+    )
     cards = client.get("/api/recruiter/shortlist").json()
     assert len(cards) == 3
-    assert cards[0]["id"] == RAYAN
+    # The last one added comes first.
+    assert cards[0]["id"] == newcomer
     assert all(card["anonymous"] for card in cards)
 
-    removed = client.delete(f"/api/recruiter/shortlist/{RAYAN}").json()
-    assert RAYAN not in removed["shortlist"]
+    removed = client.delete(f"/api/recruiter/shortlist/{newcomer}").json()
+    assert newcomer not in removed["shortlist"]
+    assert sorted(removed["shortlist"]) == sorted(seeded)
     assert client.put("/api/recruiter/shortlist/99999").status_code == 404
 
 
@@ -321,7 +388,7 @@ def test_contact_request_accepted_by_the_player(client: TestClient, pro_plan: No
     assert [item["status"] for item in sent] == ["declined", "accepted"]
     assert sent[0]["contact"] is None
 
-    hidden = _hidden_player(client)
+    hidden = _hidden_player()
     refused = client.post("/api/recruiter/contacts", json={"player_id": hidden["id"]})
     assert refused.status_code == 404
     assert client.post("/api/contacts/99999/respond", json={"accept": True}).status_code == 404
@@ -329,19 +396,27 @@ def test_contact_request_accepted_by_the_player(client: TestClient, pro_plan: No
     client.post("/api/recruiter/plan/reset")
 
 
-def test_clubs(client: TestClient) -> None:
-    clubs = client.get("/api/clubs").json()
+def test_clubs(client: TestClient, pro_plan: None) -> None:
+    # Every club, for a recruiter on Scout Pro.
+    clubs = client.get("/api/clubs", params={"viewer": "recruiter"}).json()
     assert len(clubs) == 8
     assert clubs[0]["name"] == "FC Rive Dorée"
     assert clubs[0]["players"] == 18 and clubs[0]["matches"] == 5
     assert clubs[0]["average_overall"] and clubs[0]["sport_name"] == "Football"
+    other = client.get("/api/clubs/2", params={"viewer": "recruiter"}).json()
+    assert other["squad"] and all(not player["anonymous"] for player in other["squad"])
 
+    # A club reads its own club only, with its whole squad named.
+    assert client.get("/api/clubs").json() == [clubs[0]]
     club = client.get(f"/api/clubs/{CLUB}").json()
     assert club["club"]["name"] == "FC Rive Dorée"
     assert len(club["squad"]) == 18
     assert len(club["matches"]) == 5
     assert all(not player["anonymous"] for player in club["squad"])
+    assert client.get("/api/clubs/2").status_code == 404
     assert client.get("/api/clubs/999").status_code == 404
+    assert client.get("/api/clubs/999", params={"viewer": "recruiter"}).status_code == 404
+    client.post("/api/recruiter/plan/reset")
 
 
 def test_upload_and_analyse_a_match(client: TestClient) -> None:
@@ -433,11 +508,12 @@ def test_upload_and_analyse_a_match(client: TestClient) -> None:
 
 
 def test_match_without_footage_and_refusals(client: TestClient, monkeypatch) -> None:
-    form = {"club_id": "4", "opponent": "BC Test", "match_date": date.today().isoformat()}
+    # The club viewer (club 1) uploads a match of its own and reads it back.
+    form = {"club_id": str(CLUB), "opponent": "AS Test", "match_date": date.today().isoformat()}
     sample = client.post("/api/matches", data=form)
     assert sample.status_code == 201
     match = sample.json()
-    assert match["has_video"] is False and match["sport"] == "basketball"
+    assert match["has_video"] is False and match["sport"] == "football"
     assert match["competition"] == "League" and match["home"] is True
     assert client.get(f"/api/matches/{match['id']}/video").status_code == 404
     assert client.post(f"/api/matches/{match['id']}/analyse").status_code == 200

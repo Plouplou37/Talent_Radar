@@ -3,8 +3,10 @@ import { ExclamationTriangleIcon, FilmIcon, SparklesIcon } from '@heroicons/reac
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { MatchStatusBadge, matchesApi } from '@/entities/match';
 import { useMeta } from '@/entities/meta';
+import { useViewer } from '@/entities/viewer';
+import { LockedPanel, lockOf } from '@/features/upgrade';
 import { formatBytes, formatDate } from '@/shared/lib';
-import { Button, EmptyState, EngineBadge, PageHeader, PageLoader, pageLayout } from '@/shared/ui';
+import { Button, EmptyState, PageHeader, PageLoader, pageLayout } from '@/shared/ui';
 import { AnalysisPipeline, StageStepper } from '@/widgets/analysis-pipeline';
 import { FieldSketch, MatchResults, SummaryTiles } from '@/widgets/match-results';
 import { useMatchDetail } from '../model/useMatchDetail';
@@ -27,11 +29,30 @@ export const MatchDetail = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { sportOf } = useMeta();
-  const { detail, error, revealed, starting, start } = useMatchDetail(matchId);
+  const { role } = useViewer();
+  const { detail, error, failure, revealed, starting, start } = useMatchDetail(matchId, role);
   const initialT = useMemo(() => momentOf(searchParams), [searchParams]);
 
   if (!detail) {
     if (!error) return <PageLoader />;
+    const lock = lockOf(failure);
+    if (lock) {
+      return (
+        <div className={pageLayout.container}>
+          <LockedPanel
+            kind={lock}
+            title={lock === 'other-club' ? 'This match belongs to another club' : undefined}
+            text={
+              lock === 'upgrade'
+                ? 'A match page names the players and their club. Scout Pro opens it, with the footage and the moments of each player.'
+                : 'Clubs and players open the matches of their own club.'
+            }
+            backTo="/matches"
+            backLabel="See your club's matches"
+          />
+        </div>
+      );
+    }
     return (
       <div className={pageLayout.container}>
         <EmptyState
@@ -58,8 +79,16 @@ export const MatchDetail = () => {
   return (
     <div className={pageLayout.container}>
       <PageHeader
-        breadcrumb={[{ label: 'Matches', href: '/matches' }, { label: `vs ${match.opponent}` }]}
-        title={`${match.club.name} vs ${match.opponent}`}
+        breadcrumb={[
+          { label: 'Matches', href: '/matches' },
+          { label: `${match.home ? 'vs' : 'at'} ${match.opponent}` },
+        ]}
+        // The home team first, as on the scoreboard.
+        title={
+          match.home
+            ? `${match.club.name} vs ${match.opponent}`
+            : `${match.opponent} vs ${match.club.name}`
+        }
         subtitle={`${formatDate(match.date)} · ${match.competition} · ${match.sport_name}`}
         meta={
           <span className="inline-flex items-center gap-1.5">
@@ -68,12 +97,7 @@ export const MatchDetail = () => {
             {match.uploaded_by === 'player' ? ' · sent by a player' : ' · sent by the club'}
           </span>
         }
-        actions={
-          <>
-            <MatchStatusBadge status={match.status} />
-            {match.status === 'analysed' && <EngineBadge />}
-          </>
-        }
+        actions={<MatchStatusBadge status={match.status} />}
       />
 
       <Scoreboard match={match} />

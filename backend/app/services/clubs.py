@@ -14,6 +14,12 @@ from app.services.matches import list_matches
 from app.services.players import club_view, list_players
 
 
+def persona_club_id(db: Session) -> int | None:
+    """The club of the demo's club and player roles: the first of the data set
+    (the same rule as `GET /api/meta` personas)."""
+    return db.scalar(select(col(Club.id)).order_by(col(Club.id)).limit(1))
+
+
 def _figures(db: Session) -> dict[int, dict[str, Any]]:
     """Per club: the players, their average rating, the analysed matches."""
     figures: dict[int, dict[str, Any]] = {}

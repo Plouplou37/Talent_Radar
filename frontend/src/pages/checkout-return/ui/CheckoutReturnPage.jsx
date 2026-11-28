@@ -2,7 +2,7 @@ import { CheckCircleIcon, ClockIcon, XCircleIcon } from '@heroicons/react/24/out
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { recruiterApi, useRecruiter } from '@/entities/recruiter';
-import { FeatureList, UNLOCKED, formatPrice } from '@/features/upgrade';
+import { FeatureList, UNLOCKED, backLabel, checkoutFrom, formatPrice } from '@/features/upgrade';
 import { errorMessage } from '@/shared/api';
 import { Button, PageLoader } from '@/shared/ui';
 
@@ -124,6 +124,12 @@ const CheckoutReturnPage = () => {
 
   if (status === 'paid') {
     const paid = formatPrice(result.package?.amount, result.package?.currency, { cents: true });
+    // Back where the upgrade started; Discover and the shortlist next to it.
+    const back = checkoutFrom('/discover');
+    const others = [
+      { path: '/discover', label: 'Discover' },
+      { path: '/shortlist', label: 'Open my shortlist' },
+    ].filter(other => other.path !== back.split(/[?#]/)[0]);
     return (
       <Panel
         icon={CheckCircleIcon}
@@ -136,10 +142,12 @@ const CheckoutReturnPage = () => {
           <FeatureList items={UNLOCKED} accent />
         </div>
         <Actions>
-          <Button onClick={() => navigate('/discover')}>Back to Discover</Button>
-          <Button variant="secondary" onClick={() => navigate('/shortlist')}>
-            Open my shortlist
-          </Button>
+          <Button onClick={() => navigate(back)}>{backLabel(back)}</Button>
+          {others.map(other => (
+            <Button key={other.path} variant="secondary" onClick={() => navigate(other.path)}>
+              {other.label}
+            </Button>
+          ))}
         </Actions>
       </Panel>
     );

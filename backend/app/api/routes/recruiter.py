@@ -69,4 +69,4 @@ def ai_search(
     body: AiSearchIn, access: Access = Depends(get_access), db: Session = Depends(get_db)
 ) -> dict[str, Any]:
     """The AI scout: a brief in plain words, the best cards that answer it."""
-    return ai_scout.search(db, body.query, anonymous=access.anonymous)
+    return ai_scout.search(db, body.query, anonymous=access.anonymous, access=access)

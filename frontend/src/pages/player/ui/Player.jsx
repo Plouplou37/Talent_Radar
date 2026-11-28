@@ -1,10 +1,11 @@
 import {
+  EnvelopeIcon,
   EyeSlashIcon,
   LockClosedIcon,
   PlayCircleIcon,
   UserIcon,
 } from '@heroicons/react/24/outline';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ClubCrest } from '@/entities/club';
@@ -18,10 +19,11 @@ import {
   TierBadge,
   playersApi,
 } from '@/entities/player';
-import { useRecruiter } from '@/entities/recruiter';
+import { contactsApi, useRecruiter } from '@/entities/recruiter';
 import { useViewer } from '@/entities/viewer';
 import { ContactButton } from '@/features/contact-request';
 import { ShortlistButton } from '@/features/shortlist-toggle';
+import { LockedPanel } from '@/features/upgrade';
 import { errorMessage } from '@/shared/api';
 import { formatDate, formatNumber, useAsync } from '@/shared/lib';
 import {
@@ -29,13 +31,13 @@ import {
   Button,
   Card,
   EmptyState,
-  EngineBadge,
   PageHeader,
   PageLoader,
   StatTile,
   pageLayout,
   tableStyles,
 } from '@/shared/ui';
+import { PlayerHeatMapSection } from '@/widgets/heat-map';
 import { RatingHistory } from './RatingHistory';
 
 /** 12.4 + 'km' -> '12.4 km'; 81 + '%' -> '81%'. */
@@ -53,8 +55,9 @@ const Fact = ({ label, children }) => (
   </div>
 );
 
-/** The player's consent to be seen by recruiters, as a switch. */
-const ConsentSwitch = ({ visible, saving, onToggle }) => (
+/** The player's consent to be seen by recruiters, as a switch. A minor is
+ *  told who gives it, and how recruiters may reach him. */
+const ConsentSwitch = ({ visible, saving, onToggle, age }) => (
   <Card>
     <div className="flex items-start justify-between gap-4">
       <div>
@@ -64,6 +67,17 @@ const ConsentSwitch = ({ visible, saving, onToggle }) => (
             ? 'Recruiters can find your card. They read your name only with a paid package, and reach you only if you accept their request.'
             : 'Your profile is hidden: only you and your club can see it.'}
         </p>
+        {age < 15 && (
+          <p className="mt-2 text-sm font-medium text-content">
+            Under 15: a parent or guardian gives this consent.
+          </p>
+        )}
+        {age < 18 && (
+          <p className="mt-2 text-xs text-content-muted">
+            Recruiters only ever contact you through Talent Radar; nothing is shared until you
+            accept.
+          </p>
+        )}
       </div>
       <button
         type="button"
@@ -86,33 +100,35 @@ const ConsentSwitch = ({ visible, saving, onToggle }) => (
   </Card>
 );
 
-const LockedPanel = ({ onUpgrade }) => (
-  <Card>
-    <div className="flex flex-col items-center gap-3 py-6 text-center">
-      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface-bg">
-        <LockClosedIcon className="h-5 w-5 text-theme-primary" />
-      </span>
-      <p className="text-base font-semibold text-content">
-        Identity, match history and highlights are part of Scout Pro
-      </p>
-      <p className="max-w-md text-sm text-content-secondary">
-        The card, its attributes and the season totals are free to read. The package tells you who
-        this player is, shows each match, and lets you ask to get in touch.
-      </p>
-      <Button className="mt-1" onClick={onUpgrade}>
-        Unlock Scout Pro
-      </Button>
-    </div>
-  </Card>
-);
+/** The requests waiting for the player's answer, read on his own profile. */
+const usePendingRequests = playerId => {
+  const [pending, setPending] = useState(0);
+  useEffect(() => {
+    if (!playerId) {
+      setPending(0);
+      return undefined;
+    }
+    let live = true;
+    contactsApi
+      .forPlayer(playerId)
+      .then(requests => live && setPending(requests.filter(r => r.status === 'pending').length))
+      .catch(() => live && setPending(0));
+    return () => {
+      live = false;
+    };
+  }, [playerId]);
+  return pending;
+};
 
 const Player = () => {
   const { playerId } = useParams();
   const navigate = useNavigate();
   const { sportOf } = useMeta();
   const { isRecruiter, isPlayer, personas, viewerParam } = useViewer();
-  const { isPro, openUpgrade } = useRecruiter();
+  const { isPro } = useRecruiter();
   const [saving, setSaving] = useState(false);
+  const own = isPlayer && Number(playerId) === personas.player_id;
+  const pendingRequests = usePendingRequests(own ? personas.player_id : null);
 
   const {
     data: profile,
@@ -153,7 +169,6 @@ const Player = () => {
   const sport = sportOf(player.sport);
   const club = player.club;
   const card = player.card;
-  const own = isPlayer && Number(playerId) === personas.player_id;
   const stats = sport?.stats || [];
   const headline = stats.filter(stat => stat.headline);
   const others = stats.filter(stat => !stat.headline);
@@ -203,7 +218,6 @@ const Player = () => {
         subtitle={`${player.position_label} · ${player.sport_name}`}
         actions={
           <>
-            <EngineBadge />
             {isRecruiter && <ShortlistButton playerId={player.id} />}
             {isRecruiter && (
               <ContactButton player={player} contact={profile.contact} onChange={reload} />
@@ -212,12 +226,32 @@ const Player = () => {
         }
       />
 
+      {own && pendingRequests > 0 && (
+        <Link
+          to="/contacts"
+          className="mb-6 flex items-center gap-3 rounded-xl border border-border-hover bg-surface px-4 py-3 text-sm text-content transition-colors hover:bg-surface-hover"
+        >
+          <EnvelopeIcon className="h-5 w-5 shrink-0 text-theme-primary" />
+          <span>
+            {pendingRequests === 1
+              ? 'A recruiter wants to get in touch'
+              : `${pendingRequests} recruiters want to get in touch`}{' '}
+            — <span className="font-semibold text-link">see Requests</span>
+          </span>
+        </Link>
+      )}
+
       <div className="grid gap-6 lg:grid-cols-[300px_1fr] lg:items-start">
         {/* The card */}
         <div className="flex flex-col items-center gap-4 lg:sticky lg:top-[calc(var(--navbar-height)+1.5rem)]">
           <PlayerCard player={player} size="lg" to={null} />
           {own && (
-            <ConsentSwitch visible={player.visible} saving={saving} onToggle={toggleVisible} />
+            <ConsentSwitch
+              visible={player.visible}
+              saving={saving}
+              onToggle={toggleVisible}
+              age={player.age}
+            />
           )}
         </div>
 
@@ -308,6 +342,9 @@ const Player = () => {
             </Card>
           )}
 
+          {/* Where the player plays */}
+          {season?.matches > 0 && <PlayerHeatMapSection profile={profile} sport={sport} />}
+
           {/* The season */}
           {season?.matches > 0 && (
             <section className="space-y-4">
@@ -315,7 +352,7 @@ const Player = () => {
                 <StatTile label="Matches analysed" value={season.matches} />
                 <StatTile label="Minutes played" value={formatNumber(season.minutes)} />
                 <StatTile
-                  label="Average rating"
+                  label="Avg match rating"
                   value={season.average_rating ?? '-'}
                   hint="out of 10"
                 />
@@ -363,9 +400,22 @@ const Player = () => {
             </section>
           )}
 
-          {locked ? (
-            <LockedPanel onUpgrade={openUpgrade} />
-          ) : (
+          {locked && profile.lock === 'other_club' && (
+            <LockedPanel
+              kind="other-club"
+              title="A player of another club"
+              text="You read the other clubs' players as recruiters do: the card and its figures, without a name, a club, the match log or the highlights."
+              backTo={isPlayer ? `/players/${personas.player_id}` : `/clubs/${personas.club_id}`}
+              backLabel={isPlayer ? 'Back to my card' : 'Back to my club'}
+            />
+          )}
+          {locked && profile.lock !== 'other_club' && (
+            <LockedPanel
+              title="Identity, match history and highlights are part of Scout Pro"
+              text="The card, its attributes and the season totals are free to read. Scout Pro tells you who this player is, shows each match, and lets you ask to get in touch."
+            />
+          )}
+          {!locked && (
             <>
               {/* Match by match */}
               <Card title="Match log" noPadding>
@@ -465,7 +515,8 @@ const Player = () => {
                             {highlight.label}
                           </span>
                           <span className="hidden truncate text-xs text-content-muted sm:block">
-                            vs {highlight.opponent} · {formatDate(highlight.date)}
+                            {highlight.home ? 'vs' : 'at'} {highlight.opponent} ·{' '}
+                            {formatDate(highlight.date)}
                           </span>
                           {!highlight.has_video && (
                             <Badge variant="neutral" size="sm">

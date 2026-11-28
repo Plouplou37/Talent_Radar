@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react';
 import { BuildingOffice2Icon, ExclamationTriangleIcon } from '@heroicons/react/24/outline';
 import { Link } from 'react-router-dom';
 import { ClubCrest, clubsApi } from '@/entities/club';
+import { useViewer } from '@/entities/viewer';
 import { unwrap } from '@/features/match-upload';
+import { LockedPanel, lockOf } from '@/features/upgrade';
 import { errorMessage } from '@/shared/api';
 import { useAsync } from '@/shared/lib';
 import { EmptyState, PageHeader, PageLoader, pageLayout } from '@/shared/ui';
@@ -48,7 +50,9 @@ const ClubTile = ({ club }) => (
 
 /** The clubs on the platform, one tile each, filtered by sport. */
 export const Clubs = () => {
-  const { data, error, loading } = useAsync(() => clubsApi.list().then(unwrap), []);
+  const { role, isRecruiter, personas } = useViewer();
+  // Asked again when the role changes: each role reads its own list.
+  const { data, error, loading } = useAsync(() => clubsApi.list().then(unwrap), [role]);
   const [sport, setSport] = useState('');
 
   const sports = useMemo(() => {
@@ -60,9 +64,32 @@ export const Clubs = () => {
   const header = (
     <PageHeader
       title="Clubs"
-      subtitle="The amateur clubs whose matches build the cards. Each league has a level, and the ratings are adjusted to it."
+      subtitle={
+        isRecruiter
+          ? 'The amateur clubs whose matches build the cards. Each league has a level, and the ratings are adjusted to it.'
+          : 'Your club on Talent Radar. Club pages are for their own members; the other clubs appear as anonymous cards.'
+      }
     />
   );
+
+  const lock = lockOf(error);
+  if (lock) {
+    return (
+      <div className={pageLayout.container}>
+        {header}
+        <LockedPanel
+          kind={lock}
+          text={
+            lock === 'upgrade'
+              ? 'Club pages name the clubs and their squads. Scout Pro reveals them, with every match they sent.'
+              : undefined
+          }
+          backTo={personas?.club_id ? `/clubs/${personas.club_id}` : undefined}
+          backLabel="Go to your club"
+        />
+      </div>
+    );
+  }
 
   if (error) {
     return (

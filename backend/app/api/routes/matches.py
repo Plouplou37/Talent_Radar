@@ -7,20 +7,26 @@ from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
 from app.api.deps import Access, get_access, get_db, optional_int
-from app.core.exceptions import PaymentRequiredError
+from app.core.exceptions import NotFoundError, PaymentRequiredError
 from app.engine import pipeline
 from app.services import matches
 
 router = APIRouter()
 
 # A match names its players and its club: a recruiter without the package,
-# who reads the players anonymous, does not open it.
+# who reads the players anonymous, does not open it, and a club (or a player)
+# opens its own club's matches only.
 LOCKED = "Match pages name the players and their club: they are part of Scout Pro"
+OTHER_CLUB = "This match belongs to another club"
 
 
-def _require_named(access: Access) -> None:
-    if access.anonymous:
+def _require_named(access: Access, club_id: int | None = None) -> None:
+    """Refuse a match whose players this viewer reads anonymous. Without
+    `club_id`, refuse only the viewer who reads every club anonymous."""
+    if access.needs_upgrade:
         raise PaymentRequiredError(LOCKED)
+    if club_id is not None and access.anonymous_for(club_id):
+        raise NotFoundError(OTHER_CLUB)
 
 
 @router.get("")
@@ -30,7 +36,11 @@ def list_matches(
     db: Session = Depends(get_db),
 ) -> list[dict[str, Any]]:
     _require_named(access)
-    return matches.list_matches(db, club_id=optional_int(club_id, low=1))
+    club = optional_int(club_id, low=1)
+    if access.own_club_id is not None and access.anonymous:
+        # A club and its players list their own club's matches, whatever is asked.
+        club = access.own_club_id
+    return matches.list_matches(db, club_id=club)
 
 
 @router.post("", status_code=201)
@@ -75,7 +85,8 @@ def analyse_match(
 def get_match(
     match_id: int, access: Access = Depends(get_access), db: Session = Depends(get_db)
 ) -> dict[str, Any]:
-    _require_named(access)
+    match, _ = matches.get_match(db, match_id)
+    _require_named(access, match.club_id)
     return matches.get_detail(db, match_id)
 
 

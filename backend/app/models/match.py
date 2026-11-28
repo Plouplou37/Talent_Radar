@@ -86,3 +86,6 @@ class PlayerMatchStats(SQLModel, table=True):
     overall_after: float = 0.0
     # Attribute key -> change to the rating shown on the card.
     attribute_delta: dict[str, int] = json_field()
+    # Where the player was on the field: rows (across the width) of columns
+    # (along the length), each a count of position samples (engine/heatmaps.py).
+    heatmap: list[list[int]] = json_field(list)

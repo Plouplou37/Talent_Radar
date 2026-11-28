@@ -10,6 +10,7 @@ import { ClubCrest, clubsApi } from '@/entities/club';
 import { PlayerCard } from '@/entities/player';
 import { useViewer } from '@/entities/viewer';
 import { unwrap } from '@/features/match-upload';
+import { LockedPanel, lockOf } from '@/features/upgrade';
 import { errorMessage } from '@/shared/api';
 import { useAsync } from '@/shared/lib';
 import {
@@ -39,8 +40,30 @@ const byOverall = (a, b) => (b.card?.overall ?? -1) - (a.card?.overall ?? -1);
 export const Club = () => {
   const { clubId } = useParams();
   const navigate = useNavigate();
-  const { isRecruiter, personas } = useViewer();
-  const { data, error, loading } = useAsync(() => clubsApi.detail(clubId).then(unwrap), [clubId]);
+  const { role, isRecruiter, personas } = useViewer();
+  const { data, error, loading } = useAsync(
+    () => clubsApi.detail(clubId).then(unwrap),
+    [clubId, role]
+  );
+
+  const lock = lockOf(error);
+  if (lock) {
+    return (
+      <div className={pageLayout.container}>
+        <LockedPanel
+          kind={lock}
+          title={lock === 'other-club' ? 'This club page is for its own members' : undefined}
+          text={
+            lock === 'upgrade'
+              ? 'A club page names its squad and lists its matches. Scout Pro reveals it.'
+              : undefined
+          }
+          backTo={personas?.club_id ? `/clubs/${personas.club_id}` : '/discover'}
+          backLabel={personas?.club_id ? 'Go to your club' : 'Back to Discover'}
+        />
+      </div>
+    );
+  }
 
   if (error) {
     return (

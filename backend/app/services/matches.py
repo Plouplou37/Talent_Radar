@@ -20,6 +20,7 @@ from app.core.exceptions import (
 from app.core.sports import SPORTS
 from app.engine import pipeline
 from app.engine.base import get_engine
+from app.engine.heatmaps import normalise
 from app.models import AnalysisRun, Club, Match, MatchEvent, Player, PlayerCard, PlayerMatchStats
 from app.models.match import FAILED, UPLOADED
 from app.services.players import club_view, player_view
@@ -210,6 +211,8 @@ def get_detail(db: Session, match_id: int) -> dict[str, Any]:
                 else None
             ),
             "attribute_delta": stats.attribute_delta,
+            # Where the player was on the field, the hottest cell at 1.
+            "heatmap": normalise(stats.heatmap),
         }
         for stats, player, card in rows
     ]

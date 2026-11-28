@@ -3,16 +3,14 @@ import toast from 'react-hot-toast';
 import { useMeta } from '@/entities/meta';
 import { recruiterApi, useRecruiter } from '@/entities/recruiter';
 import { useViewer } from '@/entities/viewer';
-import { ATHLETE_FEATURES, FeatureList, formatPrice } from '@/features/upgrade';
+import {
+  ATHLETE_FEATURES,
+  FeatureList,
+  SCOUT_ACCESS_FEATURES,
+  formatPrice,
+} from '@/features/upgrade';
 import { errorMessage } from '@/shared/api';
 import { Badge, Button, PageHeader, PageLoader, pageLayout } from '@/shared/ui';
-
-const SCOUT_ACCESS_FEATURES = [
-  'Anonymous cards of every visible player',
-  'Ratings, statistics and progression',
-  'Filters by sport, position, age and level',
-  'Shortlist',
-];
 
 const PlanColumn = ({
   audience,
@@ -138,8 +136,8 @@ const PricingPage = () => {
       </div>
 
       <p className="text-sm text-content-muted">
-        Placement: a success fee on signed contracts is planned later, where sports regulation
-        allows it.
+        Placement: a success fee on signed contracts of adult players is planned later, where sports
+        regulation allows it.
       </p>
     </div>
   );

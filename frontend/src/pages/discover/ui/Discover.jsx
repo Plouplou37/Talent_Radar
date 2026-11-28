@@ -14,7 +14,6 @@ import {
   Button,
   Card,
   EmptyState,
-  EngineBadge,
   LoadingSpinner,
   PageHeader,
   PageLoader,
@@ -185,7 +184,6 @@ const Discover = () => {
       <PageHeader
         title={isRecruiter ? 'Discover players' : 'Players'}
         subtitle="Every card is built from analysed matches, and adjusted to the level of the league the player plays in."
-        actions={<EngineBadge />}
       />
 
       {isRecruiter && <UpgradeBanner />}

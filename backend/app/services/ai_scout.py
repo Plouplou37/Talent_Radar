@@ -291,7 +291,9 @@ def _validate(answer: dict[str, Any], regions: list[str]) -> Filters:
 # --- Search and relax ---------------------------------------------------------
 
 
-def _search(db: Session, filters: Filters, anonymous: bool) -> list[dict[str, Any]]:
+def _search(
+    db: Session, filters: Filters, anonymous: bool, access: Any = None
+) -> list[dict[str, Any]]:
     return players.list_players(
         db,
         sport=filters.sport,
@@ -304,6 +306,7 @@ def _search(db: Session, filters: Filters, anonymous: bool) -> list[dict[str, An
         attribute_minimums=filters.attributes,
         include_hidden=False,
         anonymous=anonymous,
+        access=access,
         limit=SEARCH_LIMIT,
     )
 
@@ -386,10 +389,10 @@ RELAXATIONS = (
 
 
 def _search_relaxed(
-    db: Session, filters: Filters, anonymous: bool
+    db: Session, filters: Filters, anonymous: bool, access: Any = None
 ) -> tuple[Filters, list[dict[str, Any]], list[str]]:
     """The cards found, relaxing one constraint at a time until enough answer."""
-    found = _search(db, filters, anonymous)
+    found = _search(db, filters, anonymous, access)
     relaxed: list[str] = []
     step = 0
     while len(found) < ENOUGH and step < len(RELAXATIONS):
@@ -400,7 +403,7 @@ def _search_relaxed(
             continue
         filters, said = result
         relaxed.extend(said)
-        found = _search(db, filters, anonymous)
+        found = _search(db, filters, anonymous, access)
         if not repeat:
             step += 1
     if relaxed:
@@ -563,7 +566,7 @@ def _applied(f: Filters) -> list[dict[str, str]]:
     return applied
 
 
-def search(db: Session, query: str, *, anonymous: bool) -> dict[str, Any]:
+def search(db: Session, query: str, *, anonymous: bool, access: Any = None) -> dict[str, Any]:
     """The AI scout, end to end. Anonymous players for a recruiter without
     the package, exactly as the Discover page shows them."""
     query = (query or "").strip()
@@ -580,7 +583,9 @@ def search(db: Session, query: str, *, anonymous: bool) -> dict[str, Any]:
     summary = answer.get("summary")
     summary = summary.strip() if isinstance(summary, str) and summary.strip() else query
 
-    filters, found, relaxed = _search_relaxed(db, filters, anonymous)
+    # With `access`, each player is named or anonymous as this viewer may
+    # read him (a club names its own squad); never what goes to the model.
+    filters, found, relaxed = _search_relaxed(db, filters, anonymous, access)
     ranked = _rank(db, summary, found)
     logger.info(
         "AI scout: %s cards found, %s relaxations, %s ranked", len(found), len(relaxed), len(ranked)

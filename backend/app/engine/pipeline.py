@@ -240,6 +240,7 @@ def _store(db: Session, match: Match, club: Club, output: AnalysisOutput) -> Non
                     for key, value in card.attributes.items()
                     if key in before_attributes
                 },
+                heatmap=measured.heatmap,
             )
         )
     db.flush()

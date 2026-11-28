@@ -45,10 +45,11 @@ def list_players(
         # of the card: `attrs=defending:70,speed:65`.
         profile=profile or None,
         attribute_minimums=players.parse_attribute_minimums(attrs),
-        # A squad is read whole by its club and its players; recruiters never
-        # see a profile its player does not show.
-        include_hidden=club is not None and not access.is_recruiter,
-        anonymous=access.anonymous,
+        # A squad is read whole by its club and its players; recruiters and
+        # other clubs never see a profile its player does not show.
+        include_hidden=club is not None and access.owns(club),
+        # Named or anonymous per player: see app/api/deps.py.
+        access=access,
         limit=optional_int(limit, low=1, high=300) or 120,
     )
 
@@ -57,7 +58,7 @@ def list_players(
 def get_player(
     player_id: int, access: Access = Depends(get_access), db: Session = Depends(get_db)
 ) -> dict[str, Any]:
-    return players.get_profile(db, player_id, viewer=access.viewer, anonymous=access.anonymous)
+    return players.get_profile(db, player_id, access=access)
 
 
 @router.patch("/{player_id}/visibility")

@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session
 from sqlmodel import select
 
 from app.core.sports import SPORTS, Position, Sport
+from app.engine import heatmaps
 from app.engine.base import AnalysisOutput, EventOut, PlayerOut
 from app.models import Club, Match, Player, PlayerMatchStats, SimulatedTalent
 
@@ -225,6 +226,21 @@ class SimulatedEngine:
             }
             players.append(PlayerOut(player.id or 0, minutes, stats, scores))
             events.extend(self._events(rng, sport, player.id or 0, minutes, stats))
+
+        # Where each one played: a draw of its own (engine/heatmaps.py), which
+        # leaves the draw of the match above untouched.
+        squad_by_id = {player.id: player for player, _ in played}
+        for measured in players:
+            player = squad_by_id[measured.player_id]
+            measured.heatmap = heatmaps.draw(
+                sport,
+                player.position,
+                player.position_variant,
+                match.id or 0,
+                measured.player_id,
+                measured.minutes,
+                [(e.x, e.y) for e in events if e.player_id == measured.player_id],
+            )
 
         score_for = _TEAM_SCORE[sport.key]([p.stats for p in players])
         events.sort(key=lambda e: e.minute)

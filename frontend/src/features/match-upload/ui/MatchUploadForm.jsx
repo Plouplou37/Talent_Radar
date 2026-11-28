@@ -136,9 +136,6 @@ export const MatchUploadForm = ({ club, uploadedBy, onDone }) => {
         className="lg:col-span-3"
       >
         <VideoDropZone file={video} onChange={setVideo} disabled={upload.busy} />
-        <p className="mt-4 text-sm text-content-secondary">
-          No footage at hand? Run the analysis on sample footage.
-        </p>
       </Card>
 
       <div className="lg:col-span-5 flex flex-col gap-4 rounded-xl border border-border bg-surface px-5 py-4 sm:flex-row sm:items-center sm:justify-between">

@@ -16,7 +16,7 @@ const BREADCRUMB = [{ label: 'Matches', href: '/matches' }, { label: 'Upload a m
  */
 export const MatchNew = () => {
   const navigate = useNavigate();
-  const { role, isRecruiter, personas } = useViewer();
+  const { role, setRole, isRecruiter, personas } = useViewer();
   const clubId = personas?.club_id;
   const { data, error, loading } = useAsync(
     () => (clubId && !isRecruiter ? clubsApi.detail(clubId).then(unwrap) : null),
@@ -32,18 +32,15 @@ export const MatchNew = () => {
   );
 
   if (isRecruiter) {
+    // No breadcrumb: the matches are part of Scout Pro for a recruiter.
     return (
       <div className={pageLayout.container}>
-        {header}
+        <PageHeader title="Upload a match" />
         <EmptyState
           icon={ArrowUpTrayIcon}
           title="Uploading is for clubs and players"
-          text="A recruiter reads the cards; the footage comes from the clubs and their players. To send a match, switch to the Club or Player view with the role selector in the bar at the top."
-          action={
-            <Button variant="secondary" onClick={() => navigate('/matches')}>
-              See the matches
-            </Button>
-          }
+          text="A recruiter reads the cards; the footage comes from the clubs and their players."
+          action={<Button onClick={() => setRole('club')}>Switch to Club</Button>}
         />
       </div>
     );

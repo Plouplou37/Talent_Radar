@@ -32,6 +32,11 @@ class PlayerOut:
     # Attribute key -> rating of the match out of 100, as measured against
     # the opposition met: the pipeline adjusts it to the level of the league.
     scores: dict[str, float]
+    # Where the player was on the field: rows across the width by columns
+    # along the length (engine/heatmaps.py), each cell a count of position
+    # samples. An engine that reads the footage fills it from the player's
+    # track, one position per sampled frame; the simulated one draws it.
+    heatmap: list[list[int]] = field(default_factory=list)
 
 
 @dataclass

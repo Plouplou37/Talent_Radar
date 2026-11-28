@@ -1,13 +1,15 @@
 """Players and their cards, as the interface reads them.
 
 A recruiter without the paid package reads them anonymous: the card and its
-figures, never who the player is nor where he plays (`anonymous=True`).
+figures, never who the player is nor where he plays (`anonymous=True`). A club
+or a player reads its own club by name and every other club anonymous: the
+routes pass their `Access` (app/api/deps.py), which decides it per club.
 """
 
 from datetime import date
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from sqlalchemy import func, or_
+from sqlalchemy import and_, func, or_
 from sqlalchemy.orm import Session
 from sqlmodel import col, select
 
@@ -23,6 +25,10 @@ from app.models import (
     PlayerCard,
     PlayerMatchStats,
 )
+from app.services.heatmaps import profile_heatmaps
+
+if TYPE_CHECKING:
+    from app.api.deps import Access
 
 SORTS = {
     "overall": (col(PlayerCard.overall).desc(),),
@@ -38,6 +44,16 @@ _SPORT_CODES = {"football": "FB", "basketball": "BK", "handball": "HB", "rugby":
 ANONYMOUS_CLUB = "Verified club"
 ANONYMOUS_COLOR = "#5B6676"
 HIDDEN_OPPONENT = "Opponent hidden"
+# Why a profile is locked: the plan of a recruiter (Scout Pro unlocks it), or
+# another club's player for a club or a player (nothing unlocks it).
+LOCK_PLAN = "scout_pro"
+LOCK_OTHER_CLUB = "other_club"
+
+
+def is_anonymous_for(access: "Access | None", anonymous: bool, club_id: int | None) -> bool:
+    """Whether a player of this club is shown anonymous: the access decides
+    when the route gave one, else the flag (anonymous for everyone or no one)."""
+    return access.anonymous_for(club_id) if access is not None else anonymous
 
 
 def age_on(born: date, on: date | None = None) -> int:
@@ -169,15 +185,24 @@ def list_players(
     attribute_minimums: dict[str, int] | None = None,
     include_hidden: bool = False,
     anonymous: bool = False,
+    access: "Access | None" = None,
     limit: int = 120,
 ) -> list[dict[str, Any]]:
+    """The cards found. With `access`, each player is named or anonymous as
+    that viewer may read him; without, `anonymous` holds for all of them."""
+    if access is not None:
+        anonymous = access.anonymous
+    # The club whose players are named in an otherwise anonymous list.
+    named_club = access.own_club_id if access is not None and anonymous else None
     query = (
         select(Player, Club, PlayerCard)
         .join(Club, col(Club.id) == col(Player.club_id))
         .join(PlayerCard, col(PlayerCard.player_id) == col(Player.id))
         .where(col(PlayerCard.matches) > 0)
     )
-    if anonymous:
+    if club_id is None and anonymous:
+        include_hidden = False
+    elif club_id is not None and is_anonymous_for(access, anonymous, club_id):
         # Nothing that names: no hidden profile, no search by club.
         include_hidden = False
         club_id = None
@@ -202,25 +227,30 @@ def list_players(
         query = query.where(col(Player.birth_date) > _born_after(max_age))
     if q and q.strip():
         pattern = f"%{q.strip().lower()}%"
-        if anonymous:
-            # A search by name would tell who is behind a card.
-            query = query.where(func.lower(col(Club.region)).like(pattern))
+        by_region = func.lower(col(Club.region)).like(pattern)
+        by_name = or_(
+            func.lower(col(Player.first_name) + " " + col(Player.last_name)).like(pattern),
+            func.lower(col(Club.name)).like(pattern),
+            func.lower(col(Club.city)).like(pattern),
+        )
+        if not anonymous:
+            query = query.where(or_(by_name, by_region))
+        elif named_club is not None:
+            # By name only among the players this viewer reads named.
+            query = query.where(or_(by_region, and_(col(Player.club_id) == named_club, by_name)))
         else:
-            query = query.where(
-                or_(
-                    func.lower(col(Player.first_name) + " " + col(Player.last_name)).like(pattern),
-                    func.lower(col(Club.name)).like(pattern),
-                    func.lower(col(Club.city)).like(pattern),
-                    func.lower(col(Club.region)).like(pattern),
-                )
-            )
+            # A search by name would tell who is behind a card.
+            query = query.where(by_region)
     order = SORTS.get(sort, SORTS["overall"])
     query = query.order_by(*order, col(Player.id))
     # The profile and the attribute minimums read the attributes of the card
     # (JSON): filtered here, the limit applied after.
     by_card = bool(profile) or bool(attribute_minimums)
     rows = db.execute(query if by_card else query.limit(limit)).all()
-    views = [player_view(player, club, card, anonymous) for player, club, card in rows]
+    views = [
+        player_view(player, club, card, is_anonymous_for(access, anonymous, club.id))
+        for player, club, card in rows
+    ]
     if profile:
         views = [v for v in views if (v["card"]["profile"] or {}).get("key") == profile]
     for name, minimum in (attribute_minimums or {}).items():
@@ -262,11 +292,23 @@ def _season(sport_key: str, rows: list[PlayerMatchStats]) -> dict[str, Any]:
 
 
 def get_profile(
-    db: Session, player_id: int, *, viewer: str = "club", anonymous: bool = False
+    db: Session,
+    player_id: int,
+    *,
+    viewer: str = "club",
+    anonymous: bool = False,
+    access: "Access | None" = None,
 ) -> dict[str, Any]:
+    """A player's page. Locked (anonymous, no match log, no highlights, no
+    opponent) for a free recruiter, and for a club or a player reading
+    another club's player."""
     player, club, card = get_player(db, player_id)
-    if viewer == RECRUITER and not player.visible:
-        # A profile its player does not show does not exist for a recruiter.
+    if access is not None:
+        viewer = access.viewer
+    anonymous = is_anonymous_for(access, anonymous, club.id)
+    if (viewer == RECRUITER or anonymous) and not player.visible:
+        # A profile its player does not show does not exist for a recruiter,
+        # nor for another club.
         raise NotFoundError("Player not found")
     sport = SPORTS[player.sport]
     labels = {event.key: event.label for event in sport.events}
@@ -317,6 +359,8 @@ def get_profile(
             ),
         }
         for row, match in reversed(played)
+        # The match log names the opponents and the scores: not on a locked page.
+        if not anonymous
     ]
 
     highlights: list[dict[str, Any]] = []
@@ -334,6 +378,7 @@ def get_profile(
                 "match_id": match.id,
                 "date": match.match_date.isoformat(),
                 "opponent": match.opponent,
+                "home": match.home,
                 "minute": event.minute,
                 "t": event.t,
                 "type": event.type,
@@ -362,11 +407,15 @@ def get_profile(
     profile: dict[str, Any] = {
         "player": player_view(player, club, card, anonymous),
         "locked": anonymous,
+        "lock": (LOCK_PLAN if viewer == RECRUITER else LOCK_OTHER_CLUB) if anonymous else None,
         "history": history,
         "season": _season(player.sport, [row for row, _ in played]),
         "matches": matches,
         "highlights": highlights,
         "rank": rank,
+        # Where the player plays: the season for everyone, each match (its
+        # date and opponent) only on an unlocked page.
+        "heatmaps": profile_heatmaps([(row, match) for row, match in played], locked=anonymous),
     }
     if viewer == RECRUITER:
         request = db.scalars(

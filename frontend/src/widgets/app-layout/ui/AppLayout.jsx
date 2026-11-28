@@ -8,7 +8,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { recruiterApi, useRecruiter } from '@/entities/recruiter';
+import { contactsApi, recruiterApi, useRecruiter } from '@/entities/recruiter';
 import { useViewer } from '@/entities/viewer';
 import { RoleSwitch } from '@/features/role-switch';
 import { UpgradeModal } from '@/features/upgrade';
@@ -32,7 +32,7 @@ const navigationFor = (role, personas) => {
       { name: 'My card', href: `/players/${personas.player_id}` },
       { name: 'Matches', href: '/matches' },
       { name: 'Upload a match', href: '/matches/new' },
-      { name: 'Requests', href: '/contacts' },
+      { name: 'Requests', href: '/contacts', counter: 'pending' },
     ];
   }
   return [
@@ -42,6 +42,17 @@ const navigationFor = (role, personas) => {
     { name: 'Pricing', href: '/pricing' },
   ];
 };
+
+/** The number on a link: the requests waiting for the player's answer. */
+const NavCounter = ({ count }) =>
+  count > 0 ? (
+    <span
+      className="ml-1.5 inline-flex min-w-5 h-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-bold leading-none text-content-inverse tabular-nums"
+      aria-label={`${count} waiting for your answer`}
+    >
+      {count}
+    </span>
+  ) : null;
 
 const Logo = ({ onClick }) => (
   <Link
@@ -62,7 +73,30 @@ const AppLayout = () => {
   const [demoMenuOpen, setDemoMenuOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
   const [resetting, setResetting] = useState(false);
+  const [pending, setPending] = useState(0);
   const demoMenuRef = useRef(null);
+
+  // The player is told a request is waiting: read again on every page, so an
+  // answer given on the requests page is counted at once.
+  useEffect(() => {
+    const playerId = personas?.player_id;
+    if (role !== 'player' || !playerId) {
+      setPending(0);
+      return undefined;
+    }
+    let live = true;
+    contactsApi
+      .forPlayer(playerId)
+      .then(requests => {
+        if (live) setPending(requests.filter(request => request.status === 'pending').length);
+      })
+      .catch(() => live && setPending(0));
+    return () => {
+      live = false;
+    };
+  }, [role, personas?.player_id, location.pathname]);
+
+  const counts = { pending };
 
   const navigation = useMemo(() => navigationFor(role, personas), [role, personas]);
 
@@ -139,9 +173,10 @@ const AppLayout = () => {
                 key={item.name}
                 to={item.href}
                 data-active={isActive(item.href)}
-                className="nav-link"
+                className="nav-link inline-flex items-center"
               >
                 {item.name}
+                {item.counter && <NavCounter count={counts[item.counter]} />}
               </Link>
             ))}
           </div>
@@ -254,6 +289,7 @@ const AppLayout = () => {
                 className={`${menu.item} ${isActive(item.href) ? 'bg-surface-hover' : ''}`}
               >
                 {item.name}
+                {item.counter && <NavCounter count={counts[item.counter]} />}
               </Link>
             ))}
           </div>

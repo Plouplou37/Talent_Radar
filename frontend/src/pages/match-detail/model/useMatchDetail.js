@@ -13,9 +13,12 @@ const POLL_MS = 700;
  * is being analysed. `revealed` turns true when the analysis finished under
  * the eyes of this page: the results then make their entrance.
  */
-export const useMatchDetail = matchId => {
+export const useMatchDetail = (matchId, role) => {
   const [detail, setDetail] = useState(null);
   const [error, setError] = useState(null);
+  // The refused request itself: a lock (402, another club's match) is told
+  // apart from a failure by its status.
+  const [failure, setFailure] = useState(null);
   const [revealed, setRevealed] = useState(false);
   const [starting, setStarting] = useState(false);
   const previousStatus = useRef(null);
@@ -39,19 +42,23 @@ export const useMatchDetail = matchId => {
       previousStatus.current = status;
       setDetail(data);
       setError(null);
+      setFailure(null);
       return data;
     } catch (failure) {
       if (current.current === matchId) {
         setError(errorMessage(failure, 'This match could not be loaded.'));
+        setFailure(failure);
       }
       return null;
     }
-  }, [matchId]);
+    // The role is what the API is told: a new one reads the match again.
+  }, [matchId, role]);
 
   useEffect(() => {
     previousStatus.current = null;
     setDetail(null);
     setError(null);
+    setFailure(null);
     setRevealed(false);
     load();
   }, [load]);
@@ -87,5 +94,5 @@ export const useMatchDetail = matchId => {
     }
   }, [matchId, load]);
 
-  return { detail, error, revealed, starting, start, reload: load };
+  return { detail, error, failure, revealed, starting, start, reload: load };
 };

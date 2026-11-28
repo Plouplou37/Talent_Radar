@@ -117,8 +117,11 @@ STORIES = (
 
 # (club, slot) of the players who do not show their profile to recruiters.
 HIDDEN = {(1, 12), (4, 7), (6, 9)}
-# (club, slot) of the players the recruiter of the demo already follows.
-SHORTLIST = ((1, 1), (3, 0))
+# The recruiter of the demo already follows two football attackers, so the
+# first comparison of the shortlist compares like with like: the striker of
+# the demo, and the best striker or winger of another club (`_shortlist`).
+SHORTLIST_STAR = (0, 0)
+SHORTLIST_POSITIONS = ("ST", "W")
 
 FIRST_NAMES = {
     "m": (
@@ -307,6 +310,26 @@ def _matches(db: Session, rng: random.Random, clubs: list[Club], today: date) ->
     return matches
 
 
+def _shortlist(db: Session, star: Player) -> list[int]:
+    """The shortlist of the demo, picked once the cards are made (no draw of
+    the generator): the star, and the best card among the strikers and
+    wingers of the same sport in another club who show their profile."""
+    rival = db.scalars(
+        select(Player)
+        .join(PlayerCard, col(PlayerCard.player_id) == col(Player.id))
+        .where(
+            col(Player.sport) == star.sport,
+            col(Player.club_id) != star.club_id,
+            col(Player.position).in_(SHORTLIST_POSITIONS),
+            col(Player.visible) == True,
+            col(PlayerCard.matches) > 0,
+        )
+        .order_by(col(PlayerCard.overall).desc(), col(Player.id))
+        .limit(1)
+    ).first()
+    return [star.id or 0] + ([rival.id or 0] if rival is not None else [])
+
+
 def seed(db: Session) -> dict[str, Any]:
     """Load the demo data into an empty database."""
     rng = random.Random(SEED)
@@ -316,8 +339,8 @@ def seed(db: Session) -> dict[str, Any]:
         pipeline.analyse(db, match)
 
     recruiter.get_account(db)
-    for key in SHORTLIST:
-        db.add(ShortlistItem(player_id=players[key].id or 0))
+    for player_id in _shortlist(db, players[SHORTLIST_STAR]):
+        db.add(ShortlistItem(player_id=player_id))
     db.commit()
 
     overalls = sorted(
