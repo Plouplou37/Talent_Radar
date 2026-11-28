@@ -14,6 +14,7 @@ const OUTCOME_DOT = {
 
 /**
  * A list of matches, most recent first as the API gives them. A row opens the match.
+ * The match reads from the club's side: "vs X" at home, "at X" away, its score too.
  * @param {Object} props
  * @param {Array} props.matches - Match views (with `events`, their count)
  * @param {boolean} props.showClub - A column for the club (lists across clubs)
@@ -67,11 +68,9 @@ export const MatchesTable = ({ matches, showClub = true, empty = 'No match yet.'
                       onClick={event => event.stopPropagation()}
                       className="font-medium text-content hover:text-theme-primary"
                     >
-                      vs {match.opponent}
+                      {match.home ? 'vs' : 'at'} {match.opponent}
                     </Link>
-                    <p className="text-xs text-content-muted">
-                      {match.home ? 'Home' : 'Away'} · {match.competition}
-                    </p>
+                    <p className="text-xs text-content-muted">{match.competition}</p>
                   </td>
                   <td className={`${tableStyles.tdCenter} whitespace-nowrap`}>
                     {score ? (
@@ -95,12 +94,20 @@ export const MatchesTable = ({ matches, showClub = true, empty = 'No match yet.'
                   </td>
                   <td className={tableStyles.td}>
                     {match.has_video ? (
-                      <span className="inline-flex items-center gap-1.5 text-sm text-content-secondary">
-                        <FilmIcon aria-hidden="true" className="h-4 w-4 text-theme-primary" />
-                        Video
+                      <span
+                        className="inline-flex max-w-48 items-center gap-1.5 text-sm text-content-secondary"
+                        title={match.video_name || undefined}
+                      >
+                        <FilmIcon
+                          aria-hidden="true"
+                          className="h-4 w-4 shrink-0 text-theme-primary"
+                        />
+                        <span className="truncate">{match.video_name || 'Footage'}</span>
                       </span>
                     ) : (
-                      <span className="text-sm text-content-muted">Sample</span>
+                      <span className="whitespace-nowrap text-sm text-content-muted">
+                        Sample footage
+                      </span>
                     )}
                   </td>
                 </tr>

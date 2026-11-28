@@ -24,8 +24,8 @@ import {
   EmptyState,
   EngineBadge,
   LoadingSpinner,
-  StatTile,
   pageLayout,
+  panel,
   sectionHeader,
 } from '@/shared/ui';
 import { PartnersSection } from '@/widgets/partners';
@@ -40,6 +40,41 @@ const SectionTitle = ({ title, action }) => (
     {action}
   </div>
 );
+
+// The figures of the platform: a short label, and what it counts underneath.
+const FIGURES = [
+  { key: 'players', label: 'Players', hint: 'Rated on a card', icon: UserGroupIcon },
+  { key: 'clubs', label: 'Clubs', hint: 'On the platform', icon: ShieldCheckIcon },
+  { key: 'matches', label: 'Matches', hint: 'Analysed', icon: VideoCameraIcon },
+  {
+    key: 'events',
+    label: 'Events',
+    hint: 'Extracted by the engine',
+    icon: BoltIcon,
+    iconClass: 'text-theme-ai',
+  },
+  { key: 'sports', label: 'Sports', hint: 'Each with its attributes', icon: TrophyIcon },
+];
+
+/** A figure tile whose label and hint wrap rather than cut. */
+const Figure = ({ label, hint, value, icon: Icon, iconClass = 'text-content-muted' }) => (
+  <div
+    className={`${panel.base} flex items-start gap-3 px-4 py-3.5 last:col-span-2 sm:gap-4 sm:px-5 sm:py-4 md:last:col-span-1`}
+  >
+    <Icon aria-hidden="true" className={`mt-0.5 h-5 w-5 shrink-0 sm:h-6 sm:w-6 ${iconClass}`} />
+    <dl className="min-w-0 flex-1">
+      <dt className="eyebrow">{label}</dt>
+      <dd className="mt-1 text-2xl font-semibold tracking-tight text-content tabular-nums">
+        {value}
+      </dd>
+      <dd className="mt-0.5 text-xs leading-snug text-content-muted">{hint}</dd>
+    </dl>
+  </div>
+);
+
+// Every rail of cards: the same card, the same columns, from the left.
+const RAIL =
+  'grid grid-cols-[repeat(auto-fill,168px)] justify-start gap-4 max-[379px]:justify-center';
 
 const STEPS = [
   {
@@ -161,26 +196,11 @@ const Home = () => {
         </div>
       </section>
 
-      {/* The figures */}
-      <section className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-        <StatTile
-          label="Players rated"
-          value={<Counter value={counts.players} />}
-          icon={UserGroupIcon}
-        />
-        <StatTile label="Clubs" value={<Counter value={counts.clubs} />} icon={ShieldCheckIcon} />
-        <StatTile
-          label="Matches analysed"
-          value={<Counter value={counts.matches} />}
-          icon={VideoCameraIcon}
-        />
-        <StatTile
-          label="Events extracted"
-          value={<Counter value={counts.events} />}
-          icon={BoltIcon}
-          iconClass="text-theme-ai"
-        />
-        <StatTile label="Sports" value={<Counter value={counts.sports} />} icon={TrophyIcon} />
+      {/* The figures: two by two on a phone, the last across */}
+      <section className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
+        {FIGURES.map(figure => (
+          <Figure key={figure.key} {...figure} value={<Counter value={counts[figure.key]} />} />
+        ))}
       </section>
 
       {/* How it works */}
@@ -205,12 +225,6 @@ const Home = () => {
         </ol>
       </section>
 
-      {/* The partners of the hackathon */}
-      <section className="space-y-4">
-        <SectionTitle title="Hackathon partners" />
-        <PartnersSection />
-      </section>
-
       {/* Rising fast */}
       {data?.rising?.length > 0 && (
         <section className="space-y-4">
@@ -222,9 +236,9 @@ const Home = () => {
               </Link>
             }
           />
-          <div className="grid grid-cols-1 justify-items-center gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          <div className={RAIL}>
             {data.rising.map(player => (
-              <PlayerCard key={player.id} player={player} size="md" />
+              <PlayerCard key={player.id} player={player} size="sm" />
             ))}
           </div>
         </section>
@@ -241,7 +255,7 @@ const Home = () => {
               </Link>
             }
           />
-          <div className="grid grid-cols-2 justify-items-center gap-4 sm:grid-cols-3 xl:grid-cols-6">
+          <div className={RAIL}>
             {data.top.slice(0, 6).map(player => (
               <PlayerCard key={player.id} player={player} size="sm" />
             ))}
@@ -307,6 +321,11 @@ const Home = () => {
           </Card>
         </section>
       )}
+      {/* The partners of the hackathon */}
+      <section className="space-y-4">
+        <SectionTitle title="Hackathon partners" />
+        <PartnersSection />
+      </section>
     </div>
   );
 };

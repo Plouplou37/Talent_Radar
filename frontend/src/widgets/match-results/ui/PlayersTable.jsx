@@ -34,14 +34,21 @@ export const PlayersTable = ({ rows, sport, club }) => {
             <thead className={tableStyles.thead}>
               <tr>
                 <th className={tableStyles.th}>Player</th>
-                <th className={tableStyles.thRight}>Minutes</th>
-                <th className={tableStyles.thRight}>Rating</th>
+                {/* On a phone the minutes go under the name: the match rating stays in view. */}
+                <th className={`${tableStyles.thRight} hidden sm:table-cell`}>Minutes</th>
+                <th className={tableStyles.thRight}>
+                  Match rating
+                  <span className="ml-1 font-normal text-content-muted">/10</span>
+                </th>
                 {headline.map(stat => (
                   <th key={stat.key} className={tableStyles.thRight}>
                     {stat.label}
                   </th>
                 ))}
-                <th className={tableStyles.thRight}>Card</th>
+                <th className={tableStyles.thRight}>
+                  Card overall
+                  <span className="ml-1 font-normal text-content-muted">/100</span>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -68,14 +75,22 @@ export const PlayersTable = ({ rows, sport, club }) => {
                           </Link>
                           <span className="text-xs text-content-muted">
                             {player.position_label || player.position}
+                            <span className="whitespace-nowrap sm:hidden">
+                              {' '}
+                              · {row.minutes}&apos;
+                            </span>
                           </span>
                         </div>
                       </div>
                     </td>
-                    <td className={`${tableStyles.tdRight} tabular-nums`}>{row.minutes}&apos;</td>
+                    <td className={`${tableStyles.tdRight} hidden sm:table-cell`}>
+                      {row.minutes}&apos;
+                    </td>
                     <td className={`${tableStyles.tdRight} tabular-nums whitespace-nowrap`}>
                       {raw !== adjusted && (
-                        <span className="mr-2 text-xs text-content-muted">raw {raw}</span>
+                        <span className="mr-2 hidden text-xs text-content-muted sm:inline">
+                          raw {raw}
+                        </span>
                       )}
                       <span className="font-semibold text-content">{adjusted}</span>
                     </td>
